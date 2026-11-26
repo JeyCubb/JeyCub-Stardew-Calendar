@@ -1416,42 +1416,15 @@ function isRemoteScheduleEmpty(remoteSched) {
 // ==========================================================================
 // PERFECTION TRACKER CLOUD SYNC & STORAGE HELPERS
 // ==========================================================================
-const INITIAL_MUSEUM_DONATIONS = {
-  "mus_opal": true, "mus_kyanite": true, "mus_jasper": true, "mus_ornamental_fan": true, 
-  "mus_obsidian": true, "mus_trilobite": true, "mus_nekoite": true, "mus_orpiment": true, 
-  "mus_chipped_amphora": true, "mus_dried_starfish": true, "mus_ancient_drum": true, 
-  "mus_emerald": true, "mus_dinosaur_egg": true, "mus_dwarf_scroll_i": true, 
-  "mus_dwarf_scroll_ii": true, "mus_dwarf_scroll_iii": true, "mus_dwarf_scroll_iv": true, 
-  "mus_ancient_doll": true, "mus_chewing_stick": true, "mus_rare_disc": true, 
-  "mus_rusty_spoon": true, "mus_rusty_spur": true, "mus_rusty_cog": true, 
-  "mus_chicken_statue": true, "mus_ancient_seed": true, "mus_prehistoric_tool": true, 
-  "mus_anchor": true, "mus_bone_flute": true, "mus_dwarvish_helm": true, 
-  "mus_dwarf_gadget": true, "mus_strange_doll_(yellow)": true, "mus_prehistoric_tibia": true, 
-  "mus_prehistoric_rib": true, "mus_skeletal_tail": true, "mus_nautilus_fossil": true, 
-  "mus_amphibian_fossil": true, "mus_quartz": true, "mus_earth_crystal": true, 
-  "mus_frozen_tear": true, "mus_fire_quartz": true, "mus_aquamarine": true, 
-  "mus_ruby": true, "mus_amethyst": true, "mus_topaz": true, "mus_jade": true, 
-  "mus_diamond": true, "mus_prismatic_shard": true, "mus_alamite": true, 
-  "mus_calcite": true, "mus_dolomite": true, "mus_esperite": true, "mus_geminite": true, 
-  "mus_jamborite": true, "mus_jagoite": true, "mus_lunarite": true, "mus_malachite": true, 
-  "mus_petrified_slime": true, "mus_thunder_egg": true, "mus_ocean_stone": true, 
-  "mus_celestine": true, "mus_granite": true, "mus_basalt": true, "mus_limestone": true, 
-  "mus_star_shards": true
-};
-
 function getTrackerState(sheetKey) {
   try {
     const raw = localStorage.getItem(`stardew_tracker_${sheetKey}`);
     if (!raw) {
-      if (sheetKey === 'museum') {
-        localStorage.setItem('stardew_tracker_museum', JSON.stringify(INITIAL_MUSEUM_DONATIONS));
-        return { ...INITIAL_MUSEUM_DONATIONS };
-      }
       return {};
     }
     return JSON.parse(raw) || {};
   } catch {
-    return sheetKey === 'museum' ? { ...INITIAL_MUSEUM_DONATIONS } : {};
+    return {};
   }
 }
 
@@ -1478,13 +1451,17 @@ function getLocalTrackerCheckedCount(stateObj) {
 function saveTrackerStateToCloud() {
   const lastUpdated = Date.now();
   localStorage.setItem('stardew_tracker_last_updated', lastUpdated);
-  
+  const resetAt = parseInt(localStorage.getItem('stardew_tracker_reset_at')) || 0;
+
   if (firebaseDb && syncKey) {
     const allTracker = getAllLocalTrackerState();
-    firebaseDb.ref(`stardew_tracker/${syncKey}`).set({
+    const payload = {
       data: allTracker,
       lastUpdated: lastUpdated
-    }).catch(err => console.warn("Firebase tracker save error:", err));
+    };
+    if (resetAt > 0) payload.resetAt = resetAt;
+    firebaseDb.ref(`stardew_tracker/${syncKey}`).set(payload)
+      .catch(err => console.warn("Firebase tracker save error:", err));
   }
 }
 
@@ -1555,29 +1532,53 @@ function initFirebase() {
       // 2. Listen for Perfection Tracker remote updates (Auto-syncs across devices)
       firebaseDb.ref(`stardew_tracker/${syncKey}`).on('value', snapshot => {
         const trackerNode = snapshot.val();
-        const localTracker = getAllLocalTrackerState();
-        const localChecked = getLocalTrackerCheckedCount(localTracker);
-        const localLastUpdated = parseInt(localStorage.getItem('stardew_tracker_last_updated')) || 0;
+        const sheets = ['shipped', 'crafting', 'cooking', 'fish', 'museum', 'walnuts', 'villagers'];
+        const localResetAt = parseInt(localStorage.getItem('stardew_tracker_reset_at')) || 0;
 
-        if (!trackerNode || !trackerNode.data) {
-          // Remote tracker is empty. If this device has progress (e.g. laptop with 117 items), UPLOAD TO CLOUD!
+        if (!trackerNode) {
+          const localTracker = getAllLocalTrackerState();
+          const localChecked = getLocalTrackerCheckedCount(localTracker);
           if (localChecked > 0) {
             saveTrackerStateToCloud();
           }
           return;
         }
 
-        const remoteData = trackerNode.data;
+        const remoteResetAt = trackerNode.resetAt || 0;
         const remoteLastUpdated = trackerNode.lastUpdated || 0;
+
+        if (remoteResetAt > localResetAt) {
+          sheets.forEach(s => {
+            localStorage.setItem(`stardew_tracker_${s}`, JSON.stringify({}));
+          });
+          localStorage.setItem('stardew_tracker_reset_at', remoteResetAt);
+          localStorage.setItem('stardew_tracker_last_updated', Math.max(Date.now(), remoteLastUpdated));
+        }
+
+        if (!trackerNode.data) {
+          const localTracker = getAllLocalTrackerState();
+          const localChecked = getLocalTrackerCheckedCount(localTracker);
+          if (localChecked > 0) {
+            saveTrackerStateToCloud();
+          } else if (typeof renderTrackerSheet === 'function' && document.getElementById('tracker-main-view')) {
+            renderTrackerSheet();
+          }
+          return;
+        }
+
+        const remoteData = trackerNode.data;
+
+        const localTracker = getAllLocalTrackerState();
+        const localChecked = getLocalTrackerCheckedCount(localTracker);
+        const remoteChecked = getLocalTrackerCheckedCount(remoteData);
+
         // Intelligent Union Merge:
         // Always take the superset of checked items so progress is NEVER lost on any device!
-        const sheets = ['shipped', 'crafting', 'cooking', 'fish', 'museum', 'walnuts', 'villagers'];
         let hasNewData = false;
-        
         sheets.forEach(s => {
           const localSheet = localTracker[s] || {};
           const remoteSheet = remoteData[s] || {};
-          
+
           // Union merge: keep true if either local or remote has true
           const mergedSheet = { ...localSheet };
           Object.keys(remoteSheet).forEach(k => {
