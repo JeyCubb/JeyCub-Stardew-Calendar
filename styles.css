@@ -137,6 +137,191 @@ body.game-terraria .tracker-progress-fill {
   justify-content: center;
 }
 
+/* ==========================================================================
+   TERRARIA PROGRESSION TREE FLOW
+   ========================================================================== */
+.terraria-tree-wrap {
+  position: relative;
+  width: 100%;
+  padding: 0.75rem 0.25rem 2.5rem;
+}
+
+.tree-connectors-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tree-edge {
+  fill: none;
+  stroke-width: 2;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+}
+
+.tree-edge-done {
+  stroke: rgba(74, 222, 128, 0.75);
+}
+
+.tree-edge-next {
+  stroke: rgba(250, 204, 21, 0.85);
+  stroke-dasharray: 5 4;
+}
+
+.tree-edge-locked {
+  stroke: rgba(148, 163, 184, 0.25);
+}
+
+.tree-edge.edge-highlight {
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65));
+}
+
+.tree-tiers-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.35rem;
+}
+
+.tree-tier-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.tree-tier-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-glass);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+}
+
+.tree-nodes-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.tree-node {
+  width: 270px;
+  max-width: 100%;
+  background: rgba(17, 24, 39, 0.92);
+  border: 1.5px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.tree-node:hover {
+  transform: translateY(-2px);
+}
+
+.tree-node.is-next {
+  border-color: rgba(250, 204, 21, 0.8);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
+}
+
+.tree-node.is-done {
+  border-color: rgba(74, 222, 128, 0.85);
+  background: rgba(20, 48, 34, 0.78);
+}
+
+.tree-node.is-locked {
+  opacity: 0.78;
+}
+
+.tree-node.is-locked:hover {
+  opacity: 1;
+}
+
+.tree-node.is-dimmed {
+  opacity: 0.2;
+}
+
+.tree-node-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tree-node-icon {
+  flex-shrink: 0;
+}
+
+.tree-node-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.tree-node-stage {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tree-node-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.tree-status-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tree-status-pill.done {
+  background: rgba(34, 197, 94, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.tree-status-pill.next {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+}
+
+.tree-status-pill.locked {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.tree-node-source {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.tree-node-notes {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
 /* Mode Switcher */
 .view-mode-selector {
   display: flex;

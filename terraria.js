@@ -1,21 +1,21 @@
-// Standalone Terraria Tracker Logic
+// Standalone Terraria Progression Tree Tracker
 (function () {
   const SHEET_META = {
     t_progression: {
-      title: '🗺️ Terraria Playthrough Progression',
-      desc: 'Track every major milestone from fresh world to Moon Lord: mobility, Pylons, Hellbridge, Hardmode ores, Wings, Jungle Arena, and Lunar Events.'
+      title: '🗺️ Terraria Playthrough Tree',
+      desc: 'Follow the tree from top to bottom. Highlighted "Next Up" nodes are ready to tackle — click any node to mark it finished.'
     },
     t_bosses: {
-      title: '💀 Terraria Boss Checklist',
-      desc: 'Track all Pre-Hardmode, Mechanical, Hardmode, Optional, and Endgame bosses along with summoning methods and key drops.'
+      title: '💀 Terraria Boss Order Tree',
+      desc: 'Recommended solo boss progression from Pre-Hardmode to Moon Lord. Click any boss to mark it defeated.'
     },
     t_events: {
-      title: '⚔️ Events, Invasions & Key NPCs',
-      desc: 'Track invasions, moon events, and essential NPCs like the Goblin Tinkerer, Witch Doctor, Steampunker, and Truffle.'
+      title: '⚔️ Events, Invasions & Key NPCs Tree',
+      desc: 'Unlock order for invasions, moon events, and essential town NPCs.'
     },
     t_gear: {
-      title: '🛡️ Gear, Mobility & Class Upgrades',
-      desc: 'Track essential mobility accessories (Terraspark Boots, Soaring Insignia, Rod of Discord) and top Melee, Ranged, Magic, and Summoner upgrades.'
+      title: '🛡️ Gear & Class Upgrade Tree',
+      desc: 'Follow your class and mobility upgrade paths from Early Hardmode through Endgame Pillars.'
     }
   };
 
@@ -86,7 +86,7 @@
         currentFilter = f.key;
         localStorage.setItem(`terraria_tracker_filter_${activeSheet}`, currentFilter);
         renderSubfilters();
-        renderGrid();
+        renderTree();
       };
       container.appendChild(btn);
     });
@@ -100,90 +100,207 @@
     return '#4ade80';
   }
 
-  function renderGrid() {
+  function matchesFilterAndSearch(item) {
+    if (currentSearch) {
+      const haystack = [item.name, item.stage, item.category, item.source, item.notes]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(currentSearch)) return false;
+    }
+
+    if (currentFilter !== 'all') {
+      if (activeSheet === 't_gear') {
+        const c = (item.category || '').toLowerCase();
+        if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
+        if (currentFilter === 'melee' && c !== 'melee') return false;
+        if (currentFilter === 'ranged' && c !== 'ranged') return false;
+        if (currentFilter === 'magic' && c !== 'magic') return false;
+        if (currentFilter === 'summoner' && c !== 'summoner') return false;
+      } else {
+        const st = (item.stage || '').toLowerCase();
+        if (currentFilter === 'prehm' && st !== 'pre-hardmode') return false;
+        if (currentFilter === 'earlyhm' && st !== 'early hardmode') return false;
+        if (currentFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
+        if (currentFilter === 'endgame' && st !== 'endgame') return false;
+      }
+    }
+
+    return true;
+  }
+
+  function drawConnectors(wrap, list, state) {
+    const svg = wrap.querySelector('.tree-connectors-svg');
+    if (!svg) return;
+    svg.innerHTML = '';
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const width = wrap.scrollWidth || wrapRect.width;
+    const height = wrap.scrollHeight || wrapRect.height;
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    const arrowColors = {
+      done: '#4ade80',
+      next: '#facc15',
+      locked: 'rgba(148, 163, 184, 0.35)'
+    };
+    Object.entries(arrowColors).forEach(([key, color]) => {
+      const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+      marker.setAttribute('id', `arrow-${key}`);
+      marker.setAttribute('viewBox', '0 0 10 10');
+      marker.setAttribute('refX', '8');
+      marker.setAttribute('refY', '5');
+      marker.setAttribute('markerWidth', '6');
+      marker.setAttribute('markerHeight', '6');
+      marker.setAttribute('orient', 'auto-start-reverse');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M 0 1.5 L 8 5 L 0 8.5 z');
+      path.setAttribute('fill', color);
+      marker.appendChild(path);
+      defs.appendChild(marker);
+    });
+    svg.appendChild(defs);
+
+    list.forEach(item => {
+      const childEl = wrap.querySelector(`.tree-node[data-id="${item.id}"]`);
+      if (!childEl || !Array.isArray(item.requires)) return;
+
+      const cRect = childEl.getBoundingClientRect();
+      const x2 = cRect.left - wrapRect.left + cRect.width / 2;
+      const y2 = cRect.top - wrapRect.top - 2;
+
+      const allReqsDone = item.requires.every(r => !!state[r]);
+      const childDone = !!state[item.id];
+
+      item.requires.forEach(reqId => {
+        const parentEl = wrap.querySelector(`.tree-node[data-id="${reqId}"]`);
+        if (!parentEl) return;
+
+        const pRect = parentEl.getBoundingClientRect();
+        const x1 = pRect.left - wrapRect.left + pRect.width / 2;
+        const y1 = pRect.bottom - wrapRect.top + 2;
+
+        const parentDone = !!state[reqId];
+        let connState = 'locked';
+        if (parentDone && childDone) connState = 'done';
+        else if (allReqsDone && !childDone) connState = 'next';
+
+        const midY = y1 + (y2 - y1) * 0.5;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+        path.setAttribute('class', `tree-edge tree-edge-${connState}`);
+        path.setAttribute('data-from', reqId);
+        path.setAttribute('data-to', item.id);
+        path.setAttribute('marker-end', `url(#arrow-${connState})`);
+        svg.appendChild(path);
+      });
+    });
+  }
+
+  function highlightRelated(wrap, itemId, active) {
+    wrap.querySelectorAll('.tree-edge').forEach(edge => {
+      const isRelated = edge.dataset.from === itemId || edge.dataset.to === itemId;
+      edge.classList.toggle('edge-highlight', active && isRelated);
+    });
+  }
+
+  function renderTree() {
     const grid = document.getElementById('tracker-items-grid');
     if (!grid) return;
+    grid.className = 'terraria-tree-wrap';
     grid.innerHTML = '';
 
     const list = TERRARIA_TRACKER_DATA[activeSheet] || [];
     const state = getSheetState(activeSheet);
 
-    const filtered = list.filter(item => {
-      if (currentSearch) {
-        const q = currentSearch;
-        const haystack = [item.name, item.stage, item.category, item.source, item.notes]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'tree-connectors-svg');
+    grid.appendChild(svg);
 
-      if (currentFilter !== 'all') {
-        if (activeSheet === 't_gear') {
-          const c = (item.category || '').toLowerCase();
-          if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
-          if (currentFilter === 'melee' && c !== 'melee') return false;
-          if (currentFilter === 'ranged' && c !== 'ranged') return false;
-          if (currentFilter === 'magic' && c !== 'magic') return false;
-          if (currentFilter === 'summoner' && c !== 'summoner') return false;
-        } else {
-          const st = (item.stage || '').toLowerCase();
-          if (currentFilter === 'prehm' && st !== 'pre-hardmode') return false;
-          if (currentFilter === 'earlyhm' && st !== 'early hardmode') return false;
-          if (currentFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
-          if (currentFilter === 'endgame' && st !== 'endgame') return false;
-        }
-      }
-      return true;
+    const tiersContainer = document.createElement('div');
+    tiersContainer.className = 'tree-tiers-container';
+
+    // Group items by tier
+    const tierMap = new Map();
+    list.forEach(item => {
+      const t = item.tier || 1;
+      if (!tierMap.has(t)) tierMap.set(t, []);
+      tierMap.get(t).push(item);
     });
 
-    if (filtered.length === 0) {
-      grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem; font-size: 0.95rem;">No items matched your filter or search query.</div>';
-      return;
-    }
+    const sortedTiers = Array.from(tierMap.keys()).sort((a, b) => a - b);
 
-    filtered.sort((a, b) => (state[a.id] ? 1 : 0) - (state[b.id] ? 1 : 0));
+    sortedTiers.forEach(tierNum => {
+      const tierItems = tierMap.get(tierNum);
+      const tierRow = document.createElement('div');
+      tierRow.className = 'tree-tier-row';
 
-    filtered.forEach(item => {
-      const isDone = !!state[item.id];
-      const card = document.createElement('div');
-      card.className = `tracker-card ${isDone ? 'obtained' : ''}`;
-      card.onclick = () => {
-        setItemState(activeSheet, item.id, !isDone);
-        updateProgressBar();
-        renderGrid();
-      };
+      const tierLabel = document.createElement('div');
+      tierLabel.className = 'tree-tier-label';
+      tierLabel.innerText = `Step ${tierNum}`;
+      tierRow.appendChild(tierLabel);
 
-      const badgeColor = getStageColor(item.stage);
-      const badgeText = item.stage ? `${item.stage} • ${item.category || ''}` : (item.category || '');
+      const nodesRow = document.createElement('div');
+      nodesRow.className = 'tree-nodes-row';
 
-      const iconHtml = item.img
-        ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tracker-card-emoji" style="display: none;">${item.emoji || '🌳'}</span>`
-        : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
+      tierItems.forEach(item => {
+        const isDone = !!state[item.id];
+        const reqs = Array.isArray(item.requires) ? item.requires : [];
+        const isReady = !isDone && reqs.every(r => !!state[r]);
+        const isMatch = matchesFilterAndSearch(item);
 
-      card.innerHTML = `
-        <div class="tracker-card-header">
-          <div class="tracker-card-icon">
-            ${iconHtml}
+        let statusClass = isDone ? 'is-done' : (isReady ? 'is-next' : 'is-locked');
+        if (!isMatch) statusClass += ' is-dimmed';
+
+        const statusBadge = isDone
+          ? '<span class="tree-status-pill done">✓ Finished</span>'
+          : (isReady
+            ? '<span class="tree-status-pill next">★ Next Up</span>'
+            : '<span class="tree-status-pill locked">Locked</span>');
+
+        const stageColor = getStageColor(item.stage);
+        const iconHtml = item.img
+          ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tracker-card-emoji" style="display: none;">${item.emoji || '🌳'}</span>`
+          : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
+
+        const node = document.createElement('div');
+        node.className = `tree-node ${statusClass}`;
+        node.dataset.id = item.id;
+        node.innerHTML = `
+          <div class="tree-node-top">
+            <div class="tracker-card-icon tree-node-icon">${iconHtml}</div>
+            <div class="tree-node-meta">
+              <div class="tree-node-stage" style="color: ${stageColor};">${item.stage || ''}</div>
+              <div class="tree-node-title">${item.name}</div>
+            </div>
+            ${statusBadge}
           </div>
-          <div class="tracker-card-title-wrap">
-            <div class="tracker-card-badge" style="color: ${badgeColor};">${badgeText}</div>
-            <div class="tracker-card-name">${item.name}</div>
-          </div>
-          <div class="tracker-card-cb">
-            <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
-              <path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="tracker-card-content">
-          ${item.source ? `<div class="tracker-card-source">${item.source}</div>` : ''}
-          ${item.notes ? `<div class="tracker-card-notes">${item.notes}</div>` : ''}
-        </div>
-      `;
+          ${item.source ? `<div class="tree-node-source">${item.source}</div>` : ''}
+          ${item.notes ? `<div class="tree-node-notes">${item.notes}</div>` : ''}
+        `;
 
-      grid.appendChild(card);
+        node.onclick = () => {
+          setItemState(activeSheet, item.id, !isDone);
+          updateProgressBar();
+          renderTree();
+        };
+        node.onmouseenter = () => highlightRelated(grid, item.id, true);
+        node.onmouseleave = () => highlightRelated(grid, item.id, false);
+
+        nodesRow.appendChild(node);
+      });
+
+      tierRow.appendChild(nodesRow);
+      tiersContainer.appendChild(tierRow);
     });
+
+    grid.appendChild(tiersContainer);
+
+    // Draw SVG edges after layout settles
+    requestAnimationFrame(() => drawConnectors(grid, list, state));
   }
 
   function renderSheet() {
@@ -195,7 +312,7 @@
 
     tabBtns.forEach(b => b.classList.toggle('active', b.dataset.sheet === activeSheet));
     renderSubfilters();
-    renderGrid();
+    renderTree();
     updateProgressBar();
   }
 
@@ -218,9 +335,20 @@
         localStorage.setItem(`terraria_tracker_filter_${activeSheet}`, 'all');
         renderSubfilters();
       }
-      renderGrid();
+      renderTree();
     });
   }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const wrap = document.getElementById('tracker-items-grid');
+      if (wrap && wrap.classList.contains('terraria-tree-wrap')) {
+        drawConnectors(wrap, TERRARIA_TRACKER_DATA[activeSheet] || [], getSheetState(activeSheet));
+      }
+    }, 80);
+  });
 
   renderSheet();
 })();
