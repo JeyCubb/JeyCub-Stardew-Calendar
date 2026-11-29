@@ -157,10 +157,14 @@
       const badgeColor = getStageColor(item.stage);
       const badgeText = item.stage ? `${item.stage} • ${item.category || ''}` : (item.category || '');
 
+      const iconHtml = item.img
+        ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tracker-card-emoji" style="display: none;">${item.emoji || '🌳'}</span>`
+        : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
+
       card.innerHTML = `
         <div class="tracker-card-header">
           <div class="tracker-card-icon">
-            <span class="tracker-card-emoji">${item.emoji || '🌳'}</span>
+            ${iconHtml}
           </div>
           <div class="tracker-card-title-wrap">
             <div class="tracker-card-badge" style="color: ${badgeColor};">${badgeText}</div>
