@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="no-referrer">
+  <title>Terraria Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="styles.css?v=10.15">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="view-tracker game-terraria">
+  <!-- Header -->
+  <header>
+    <div class="header-main-row">
+      <a href="index.html" class="app-logo terraria-mode" title="Click to switch to Stardew Valley Tracker" style="text-decoration: none;">
+        <span class="app-logo-emoji">🌳</span>
+        <span class="app-logo-text">Terraria Tracker</span>
+      </a>
+    </div>
+
+    <!-- Terraria Tracker Tabs -->
+    <div class="tracker-header-controls" style="display: flex;">
+      <div class="tracker-sheet-selector">
+        <button class="tracker-tab-btn active" data-sheet="t_progression">🗺️ Progression</button>
+        <button class="tracker-tab-btn" data-sheet="t_bosses">💀 Bosses</button>
+        <button class="tracker-tab-btn" data-sheet="t_events">⚔️ Events & NPCs</button>
+        <button class="tracker-tab-btn" data-sheet="t_gear">🛡️ Gear & Upgrades</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Terraria Tracker Layout -->
+  <main class="main-container" id="tracker-main-view" style="display: flex;">
+    <div class="tracker-summary-card">
+      <div class="tracker-summary-header">
+        <div class="tracker-title-group">
+          <h2 id="tracker-sheet-title">🗺️ Terraria Playthrough Progression</h2>
+          <p id="tracker-sheet-desc">Track every major milestone from fresh world to Moon Lord.</p>
+        </div>
+        <div class="tracker-progress-info">
+          <div id="tracker-progress-count">0 / 0 (0%)</div>
+          <div class="tracker-progress-sub">Items Completed</div>
+        </div>
+      </div>
+      <div class="tracker-progress-track">
+        <div class="tracker-progress-fill" id="tracker-progress-bar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="tracker-filter-bar">
+      <div id="tracker-subfilters" class="tracker-subfilters"></div>
+      <input type="text" id="tracker-search-input" class="tracker-search-input" placeholder="Search milestone, boss, item, or tip...">
+    </div>
+
+    <!-- Items Grid -->
+    <div id="tracker-items-grid" class="tracker-grid"></div>
+  </main>
+
+  <script src="terraria_data.js?v=10.15"></script>
+  <script src="terraria.js?v=10.15"></script>
+</body>
+</html>

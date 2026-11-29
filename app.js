@@ -1416,24 +1416,9 @@ function isRemoteScheduleEmpty(remoteSched) {
 // ==========================================================================
 // PERFECTION TRACKER CLOUD SYNC & STORAGE HELPERS
 // ==========================================================================
-function isTerrariaSheet(sheetKey) {
-  return typeof sheetKey === 'string' && sheetKey.startsWith('t_');
-}
-
-function getTrackerStoragePrefix(sheetKey) {
-  return isTerrariaSheet(sheetKey) ? 'terraria_tracker_' : 'stardew_tracker_';
-}
-
-function getActiveTrackerDataset(sheetKey) {
-  if (isTerrariaSheet(sheetKey)) {
-    return (typeof TERRARIA_TRACKER_DATA !== 'undefined') ? (TERRARIA_TRACKER_DATA[sheetKey] || []) : [];
-  }
-  return (typeof PERFECTION_TRACKER_DATA !== 'undefined') ? (PERFECTION_TRACKER_DATA[sheetKey] || []) : [];
-}
-
 function getTrackerState(sheetKey) {
   try {
-    const raw = localStorage.getItem(`${getTrackerStoragePrefix(sheetKey)}${sheetKey}`);
+    const raw = localStorage.getItem(`stardew_tracker_${sheetKey}`);
     if (!raw) {
       return {};
     }
@@ -1483,10 +1468,8 @@ function saveTrackerStateToCloud() {
 function setTrackerItemState(sheetKey, itemId, isObtained) {
   const state = getTrackerState(sheetKey);
   state[itemId] = isObtained;
-  localStorage.setItem(`${getTrackerStoragePrefix(sheetKey)}${sheetKey}`, JSON.stringify(state));
-  if (!isTerrariaSheet(sheetKey)) {
-    saveTrackerStateToCloud();
-  }
+  localStorage.setItem(`stardew_tracker_${sheetKey}`, JSON.stringify(state));
+  saveTrackerStateToCloud();
 }
 
 function initFirebase() {
@@ -2046,93 +2029,13 @@ window.toggleTaskCompleted = function(day, taskId, event) {
 /* ==========================================================================
    PERFECTION TRACKER ENGINE
    ========================================================================== */
-let activeGame = localStorage.getItem('app_active_game') || 'stardew';
-if (activeGame !== 'terraria') activeGame = 'stardew';
-
-let activeStardewSheet = localStorage.getItem('stardew_active_tracker_sheet') || 'shipped';
-if (activeStardewSheet === 'walnuts' || isTerrariaSheet(activeStardewSheet)) {
-  activeStardewSheet = 'shipped';
+let activeTrackerSheet = localStorage.getItem('stardew_active_tracker_sheet') || 'shipped';
+if (activeTrackerSheet === 'walnuts') {
+  activeTrackerSheet = 'shipped';
   localStorage.setItem('stardew_active_tracker_sheet', 'shipped');
 }
-let activeTerrariaSheet = localStorage.getItem('terraria_active_tracker_sheet') || 't_progression';
-if (!isTerrariaSheet(activeTerrariaSheet)) {
-  activeTerrariaSheet = 't_progression';
-  localStorage.setItem('terraria_active_tracker_sheet', 't_progression');
-}
-
-let activeTrackerSheet = activeGame === 'terraria' ? activeTerrariaSheet : activeStardewSheet;
-let currentTrackerFilter = localStorage.getItem(`${getTrackerStoragePrefix(activeTrackerSheet)}filter_${activeTrackerSheet}`) || 'all';
+let currentTrackerFilter = localStorage.getItem(`stardew_tracker_filter_${activeTrackerSheet}`) || 'all';
 let currentTrackerSearch = '';
-
-const btnSwitchGame = document.getElementById('btn-switch-game');
-const appLogoIcon = document.getElementById('app-logo-icon');
-const appLogoEmoji = document.getElementById('app-logo-emoji');
-const appLogoText = document.getElementById('app-logo-text');
-const viewModeSelector = document.getElementById('view-mode-selector');
-const stardewTrackerTabs = document.getElementById('stardew-tracker-tabs');
-const terrariaTrackerTabs = document.getElementById('terraria-tracker-tabs');
-
-function setActiveGame(game, isInitialLoad = false) {
-  activeGame = game === 'terraria' ? 'terraria' : 'stardew';
-  localStorage.setItem('app_active_game', activeGame);
-
-  document.body.classList.toggle('game-terraria', activeGame === 'terraria');
-  if (btnSwitchGame) {
-    btnSwitchGame.classList.toggle('terraria-mode', activeGame === 'terraria');
-    btnSwitchGame.title = activeGame === 'terraria'
-      ? 'Click to switch back to Stardew Valley Tracker'
-      : 'Click to switch to Terraria Tracker';
-  }
-
-  if (activeGame === 'terraria') {
-    document.title = 'Terraria Tracker';
-    if (appLogoIcon) appLogoIcon.style.display = 'none';
-    if (appLogoEmoji) appLogoEmoji.style.display = 'inline';
-    if (appLogoText) appLogoText.innerText = 'Terraria Tracker';
-    if (viewModeSelector) viewModeSelector.style.display = 'none';
-    if (stardewTrackerTabs) stardewTrackerTabs.style.display = 'none';
-    if (terrariaTrackerTabs) terrariaTrackerTabs.style.display = 'flex';
-
-    activeTrackerSheet = activeTerrariaSheet;
-    currentTrackerFilter = localStorage.getItem(`terraria_tracker_filter_${activeTrackerSheet}`) || 'all';
-    currentTrackerSearch = '';
-    const searchInput = document.getElementById('tracker-search-input');
-    if (searchInput) searchInput.value = '';
-
-    setAppViewMode('tracker', true);
-  } else {
-    document.title = 'Stardew Valley Tracker';
-    if (appLogoIcon) appLogoIcon.style.display = 'block';
-    if (appLogoEmoji) appLogoEmoji.style.display = 'none';
-    if (appLogoText) appLogoText.innerText = 'Stardew Valley Tracker';
-    if (viewModeSelector) viewModeSelector.style.display = 'flex';
-    if (stardewTrackerTabs) stardewTrackerTabs.style.display = 'flex';
-    if (terrariaTrackerTabs) terrariaTrackerTabs.style.display = 'none';
-
-    activeTrackerSheet = activeStardewSheet;
-    currentTrackerFilter = localStorage.getItem(`stardew_tracker_filter_${activeTrackerSheet}`) || 'all';
-    currentTrackerSearch = '';
-    const searchInput = document.getElementById('tracker-search-input');
-    if (searchInput) searchInput.value = '';
-
-    const savedView = localStorage.getItem('stardew_view_mode') || 'calendar';
-    if (!isInitialLoad || savedView === 'tracker') {
-      setAppViewMode(savedView, true);
-    }
-  }
-}
-
-if (btnSwitchGame) {
-  btnSwitchGame.addEventListener('click', () => {
-    setActiveGame(activeGame === 'terraria' ? 'stardew' : 'terraria');
-  });
-  btnSwitchGame.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setActiveGame(activeGame === 'terraria' ? 'stardew' : 'terraria');
-    }
-  });
-}
 
 // Mode switching (Calendar vs Tracker)
 const btnViewCalendar = document.getElementById('btn-view-calendar');
@@ -2142,12 +2045,9 @@ const trackerMainView = document.getElementById('tracker-main-view');
 const calendarHeaderControls = document.getElementById('calendar-header-controls');
 const trackerHeaderControls = document.getElementById('tracker-header-controls');
 
-function setAppViewMode(mode, skipSaveView = false) {
-  if (activeGame === 'terraria') mode = 'tracker';
+function setAppViewMode(mode) {
   if (mode !== 'tracker') mode = 'calendar';
-  if (!skipSaveView && activeGame !== 'terraria') {
-    localStorage.setItem('stardew_view_mode', mode);
-  }
+  localStorage.setItem('stardew_view_mode', mode);
   
   // Set body class for bulletproof CSS-based header visibility
   document.body.classList.remove('view-calendar', 'view-tracker');
@@ -2194,15 +2094,8 @@ function switchTrackerSheet(sheetKey) {
     }
   }
   activeTrackerSheet = sheetKey;
-  if (isTerrariaSheet(sheetKey)) {
-    activeTerrariaSheet = sheetKey;
-    localStorage.setItem('terraria_active_tracker_sheet', sheetKey);
-    currentTrackerFilter = localStorage.getItem(`terraria_tracker_filter_${sheetKey}`) || 'all';
-  } else {
-    activeStardewSheet = sheetKey;
-    localStorage.setItem('stardew_active_tracker_sheet', sheetKey);
-    currentTrackerFilter = localStorage.getItem(`stardew_tracker_filter_${sheetKey}`) || 'all';
-  }
+  localStorage.setItem('stardew_active_tracker_sheet', activeTrackerSheet);
+  currentTrackerFilter = localStorage.getItem(`stardew_tracker_filter_${activeTrackerSheet}`) || 'all';
   currentTrackerSearch = '';
   const searchInput = document.getElementById('tracker-search-input');
   if (searchInput) {
@@ -2518,21 +2411,6 @@ function renderTrackerSubfilters() {
       { key: 'bachelorette', label: '👰 Bachelorettes (6)' },
       { key: 'town', label: '🏡 Townspeople (22)' }
     );
-  } else if (activeTrackerSheet === 't_progression' || activeTrackerSheet === 't_bosses' || activeTrackerSheet === 't_events') {
-    filters.push(
-      { key: 'prehm', label: '🌱 Pre-Hardmode' },
-      { key: 'earlyhm', label: '⚡ Early Hardmode' },
-      { key: 'hardmode', label: '🔥 Hardmode' },
-      { key: 'endgame', label: '🌌 Endgame' }
-    );
-  } else if (activeTrackerSheet === 't_gear') {
-    filters.push(
-      { key: 'mobility', label: '🪽 Mobility & Utility' },
-      { key: 'melee', label: '⚔️ Melee' },
-      { key: 'ranged', label: '🏹 Ranged' },
-      { key: 'magic', label: '🔮 Magic' },
-      { key: 'summoner', label: '🐉 Summoner' }
-    );
   }
 
   filters.forEach(f => {
@@ -2541,7 +2419,7 @@ function renderTrackerSubfilters() {
     btn.innerText = f.label;
     btn.onclick = () => {
       currentTrackerFilter = f.key;
-      localStorage.setItem(`${getTrackerStoragePrefix(activeTrackerSheet)}filter_${activeTrackerSheet}`, currentTrackerFilter);
+      localStorage.setItem(`stardew_tracker_filter_${activeTrackerSheet}`, currentTrackerFilter);
       renderTrackerSubfilters();
       renderTrackerGridOnly();
     };
@@ -2551,7 +2429,7 @@ function renderTrackerSubfilters() {
 
 // Update header summary text & progress bar
 function updateTrackerProgressBar() {
-  const dataList = getActiveTrackerDataset(activeTrackerSheet);
+  const dataList = (typeof PERFECTION_TRACKER_DATA !== 'undefined') ? (PERFECTION_TRACKER_DATA[activeTrackerSheet] || []) : [];
   const state = getTrackerState(activeTrackerSheet);
   const total = dataList.length;
   const completed = dataList.filter(item => !!state[item.id]).length;
@@ -2596,22 +2474,6 @@ function renderTrackerSheet() {
     'villagers': {
       title: '❤️ Great Friends (Villagers & Loved Gifts)',
       desc: 'Reach maximum friendship hearts with all 34 villagers (8 hearts for singles, 10 hearts for others) for the Perfection milestone. Track loved gifts, birthdays, locations, and daily schedules!'
-    },
-    't_progression': {
-      title: '🗺️ Terraria Playthrough Progression',
-      desc: 'Track every major milestone from fresh world to Moon Lord: mobility, Pylons, Hellbridge, Hardmode ores, Wings, Jungle Arena, and Lunar Events.'
-    },
-    't_bosses': {
-      title: '💀 Terraria Boss Checklist',
-      desc: 'Track all Pre-Hardmode, Mechanical, Hardmode, Optional, and Endgame bosses along with summoning methods and key drops.'
-    },
-    't_events': {
-      title: '⚔️ Events, Invasions & Key NPCs',
-      desc: 'Track invasions, moon events, and essential NPCs like the Goblin Tinkerer, Witch Doctor, Steampunker, and Truffle.'
-    },
-    't_gear': {
-      title: '🛡️ Gear, Mobility & Class Upgrades',
-      desc: 'Track essential mobility accessories (Terraspark Boots, Soaring Insignia, Rod of Discord) and top Melee, Ranged, Magic, and Summoner upgrades.'
     }
   };
 
@@ -2672,7 +2534,7 @@ function renderTrackerGridOnly() {
   if (!grid) return;
   grid.innerHTML = '';
 
-  const dataList = getActiveTrackerDataset(activeTrackerSheet);
+  const dataList = (typeof PERFECTION_TRACKER_DATA !== 'undefined') ? (PERFECTION_TRACKER_DATA[activeTrackerSheet] || []) : [];
   const state = getTrackerState(activeTrackerSheet);
 
   const filtered = dataList.filter(item => {
@@ -2770,19 +2632,6 @@ function renderTrackerGridOnly() {
         if (currentTrackerFilter === 'bachelor' && c !== 'bachelor') return false;
         if (currentTrackerFilter === 'bachelorette' && c !== 'bachelorette') return false;
         if (currentTrackerFilter === 'town' && c !== 'townsperson') return false;
-      } else if (activeTrackerSheet === 't_progression' || activeTrackerSheet === 't_bosses' || activeTrackerSheet === 't_events') {
-        const st = (item.stage || '').toLowerCase();
-        if (currentTrackerFilter === 'prehm' && st !== 'pre-hardmode') return false;
-        if (currentTrackerFilter === 'earlyhm' && st !== 'early hardmode') return false;
-        if (currentTrackerFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
-        if (currentTrackerFilter === 'endgame' && st !== 'endgame') return false;
-      } else if (activeTrackerSheet === 't_gear') {
-        const c = (item.category || '').toLowerCase();
-        if (currentTrackerFilter === 'mobility' && !c.includes('mobility')) return false;
-        if (currentTrackerFilter === 'melee' && c !== 'melee') return false;
-        if (currentTrackerFilter === 'ranged' && c !== 'ranged') return false;
-        if (currentTrackerFilter === 'magic' && c !== 'magic') return false;
-        if (currentTrackerFilter === 'summoner' && c !== 'summoner') return false;
       }
     }
 
@@ -2822,14 +2671,6 @@ function renderTrackerGridOnly() {
     else if (badgeText.includes('Rarecrow')) badgeColor = '#fbbf24';
     else if (badgeText.includes('Cooking')) badgeColor = '#fb923c';
     else if (badgeText.includes('Fish')) badgeColor = '#38bdf8';
-
-    if (isTerrariaSheet(activeTrackerSheet)) {
-      badgeText = item.stage ? `${item.stage} • ${item.category || ''}` : (item.category || '');
-      if (item.stage === 'Pre-Hardmode') badgeColor = '#4ade80';
-      else if (item.stage === 'Early Hardmode') badgeColor = '#facc15';
-      else if (item.stage === 'Hardmode') badgeColor = '#f97316';
-      else if (item.stage === 'Endgame') badgeColor = '#c084fc';
-    }
 
     let detailsText = item.source || item.growth || item.details || item.desc || '';
     let notesText = item.notes || '';
@@ -3024,7 +2865,7 @@ function renderTrackerGridOnly() {
       card.innerHTML = `
         <div class="tracker-card-header villager-card-header" onclick="openVillagerMapModal('${item.id}', event)" title="Click person to view map & locations">
           <div class="tracker-card-icon villager-portrait-wrap" title="Click to view map & schedule">
-            ${item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none';">` : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`}
+            <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none';">
           </div>
           <div class="tracker-card-title-wrap">
             <div class="tracker-card-badge" style="color: ${badgeColor};">${badgeText}</div>
@@ -3044,7 +2885,7 @@ function renderTrackerGridOnly() {
       card.innerHTML = `
         <div class="tracker-card-header">
           <div class="tracker-card-icon">
-            ${item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none';">` : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`}
+            <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none';">
           </div>
           <div class="tracker-card-title-wrap">
             <div class="tracker-card-badge" style="color: ${badgeColor};">${badgeText}</div>
@@ -3343,6 +3184,3 @@ if (machineSelectEl && machineLocEl) {
     }
   });
 }
-
-// Initialize active game (Stardew Valley vs Terraria)
-setActiveGame(activeGame, true);

@@ -19,14 +19,13 @@
   <!-- Header -->
   <header>
     <div class="header-main-row">
-      <h1 class="app-logo" id="btn-switch-game" role="button" tabindex="0" title="Click to switch between Stardew Valley & Terraria Tracker">
-        <img src="favicon.png" alt="Stardew Chicken" class="app-logo-icon" id="app-logo-icon">
-        <span class="app-logo-emoji" id="app-logo-emoji" style="display: none;">🌳</span>
-        <span class="app-logo-text" id="app-logo-text">Stardew Valley Tracker</span>
-      </h1>
+      <a href="terraria.html" class="app-logo" title="Click to switch to Terraria Tracker" style="text-decoration: none;">
+        <img src="favicon.png" alt="Stardew Chicken" class="app-logo-icon">
+        <span class="app-logo-text">Stardew Valley Tracker</span>
+      </a>
 
       <!-- Mode Switcher (Calendar vs Perfection Tracker) -->
-      <div class="view-mode-selector" id="view-mode-selector">
+      <div class="view-mode-selector">
         <button id="btn-view-calendar" class="view-tab-btn active">📅 Calendar</button>
         <button id="btn-view-tracker" class="view-tab-btn">⭐ Tracker</button>
 
@@ -61,19 +60,13 @@
 
     <!-- Controls container for Perfection Tracker view -->
     <div id="tracker-header-controls" class="tracker-header-controls" style="display: none;">
-      <div class="tracker-sheet-selector" id="stardew-tracker-tabs">
+      <div class="tracker-sheet-selector">
         <button class="tracker-tab-btn active" data-sheet="shipped">📦 Produce & Forage</button>
         <button class="tracker-tab-btn" data-sheet="crafting">🔨 Crafting</button>
         <button class="tracker-tab-btn" data-sheet="cooking">🍳 Cooking</button>
         <button class="tracker-tab-btn" data-sheet="fish">🎣 Fish</button>
         <button class="tracker-tab-btn" data-sheet="museum">🏺 Museum</button>
         <button class="tracker-tab-btn" data-sheet="villagers">❤️ Villagers</button>
-      </div>
-      <div class="tracker-sheet-selector" id="terraria-tracker-tabs" style="display: none;">
-        <button class="tracker-tab-btn active" data-sheet="t_progression">🗺️ Progression</button>
-        <button class="tracker-tab-btn" data-sheet="t_bosses">💀 Bosses</button>
-        <button class="tracker-tab-btn" data-sheet="t_events">⚔️ Events & NPCs</button>
-        <button class="tracker-tab-btn" data-sheet="t_gear">🛡️ Gear & Upgrades</button>
       </div>
     </div>
   </header>
@@ -280,8 +273,7 @@
   </div>
 
 <script src="perfection_data.js?v=10.13"></script>
-  <script src="terraria_data.js?v=10.14"></script>
-  <script src="app.js?v=10.14"></script>
+  <script src="app.js?v=10.13"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
