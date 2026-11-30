@@ -261,7 +261,6 @@
             ? '<span class="tree-status-pill next">★ Next Up</span>'
             : '<span class="tree-status-pill locked">Locked</span>');
 
-        const stageColor = getStageColor(item.stage);
         const iconHtml = item.img
           ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tracker-card-emoji" style="display: none;">${item.emoji || '🌳'}</span>`
           : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
@@ -269,17 +268,15 @@
         const node = document.createElement('div');
         node.className = `tree-node ${statusClass}`;
         node.dataset.id = item.id;
+        node.title = [item.stage, item.source, item.notes].filter(Boolean).join(' • ');
         node.innerHTML = `
           <div class="tree-node-top">
             <div class="tracker-card-icon tree-node-icon">${iconHtml}</div>
             <div class="tree-node-meta">
-              <div class="tree-node-stage" style="color: ${stageColor};">${item.stage || ''}</div>
               <div class="tree-node-title">${item.name}</div>
             </div>
             ${statusBadge}
           </div>
-          ${item.source ? `<div class="tree-node-source">${item.source}</div>` : ''}
-          ${item.notes ? `<div class="tree-node-notes">${item.notes}</div>` : ''}
         `;
 
         node.onclick = () => {
