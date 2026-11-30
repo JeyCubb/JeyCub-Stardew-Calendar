@@ -1,14 +1,23 @@
-// Standalone Terraria Icon Progression Tree Tracker
+// Standalone Terraria Icon Progression Tree Tracker (Combined Flow)
 (function () {
-  let activeSheet = localStorage.getItem('terraria_active_tracker_sheet') || 't_progression';
-  if (!TERRARIA_TRACKER_DATA[activeSheet]) activeSheet = 't_progression';
+  const SHEET_KEYS = ['t_progression', 't_bosses', 't_events', 't_gear'];
 
-  let currentFilter = localStorage.getItem(`terraria_tracker_filter_${activeSheet}`) || 'all';
+  let currentFilter = localStorage.getItem('terraria_tracker_filter_combined') || 'all';
   let currentSearch = '';
   let lastInteractedId = null;
 
-  const tabBtns = document.querySelectorAll('.tracker-tab-btn');
   const searchInput = document.getElementById('tracker-search-input');
+
+  function getCombinedList() {
+    const combined = [];
+    SHEET_KEYS.forEach(sheetKey => {
+      const items = TERRARIA_TRACKER_DATA[sheetKey] || [];
+      items.forEach(item => {
+        combined.push({ ...item, _sheet: sheetKey });
+      });
+    });
+    return combined;
+  }
 
   // Shared floating description popover
   let tooltipEl = document.getElementById('tree-tooltip');
@@ -34,11 +43,23 @@
     localStorage.setItem(`terraria_tracker_${sheetKey}`, JSON.stringify(state));
   }
 
+  function getAllStates() {
+    const all = {};
+    SHEET_KEYS.forEach(k => {
+      all[k] = getSheetState(k);
+    });
+    return all;
+  }
+
+  function isItemDone(allStates, sheetKey, itemId) {
+    return !!(allStates[sheetKey] && allStates[sheetKey][itemId]);
+  }
+
   function updateProgressBar() {
-    const list = TERRARIA_TRACKER_DATA[activeSheet] || [];
-    const state = getSheetState(activeSheet);
+    const list = getCombinedList();
+    const allStates = getAllStates();
     const total = list.length;
-    const completed = list.filter(item => !!state[item.id]).length;
+    const completed = list.filter(item => isItemDone(allStates, item._sheet, item.id)).length;
     const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
     const countEl = document.getElementById('tracker-progress-count');
@@ -50,23 +71,18 @@
     if (!container) return;
     container.innerHTML = '';
 
-    const filters = [{ key: 'all', label: 'All' }];
-    if (activeSheet === 't_gear') {
-      filters.push(
-        { key: 'mobility', label: '🪽 Mobility & Utility' },
-        { key: 'melee', label: '⚔️ Melee' },
-        { key: 'ranged', label: '🏹 Ranged' },
-        { key: 'magic', label: '🔮 Magic' },
-        { key: 'summoner', label: '🐉 Summoner' }
-      );
-    } else {
-      filters.push(
-        { key: 'prehm', label: '🌱 Pre-Hardmode' },
-        { key: 'earlyhm', label: '⚡ Early Hardmode' },
-        { key: 'hardmode', label: '🔥 Hardmode' },
-        { key: 'endgame', label: '🌌 Endgame' }
-      );
-    }
+    const filters = [
+      { key: 'all', label: 'All' },
+      { key: 'prehm', label: '🌱 Pre-Hardmode' },
+      { key: 'earlyhm', label: '⚡ Early Hardmode' },
+      { key: 'hardmode', label: '🔥 Hardmode' },
+      { key: 'endgame', label: '🌌 Endgame' },
+      { key: 'mobility', label: '🪽 Mobility & Utility' },
+      { key: 'melee', label: '⚔️ Melee' },
+      { key: 'ranged', label: '🏹 Ranged' },
+      { key: 'magic', label: '🔮 Magic' },
+      { key: 'summoner', label: '🐉 Summoner' }
+    ];
 
     filters.forEach(f => {
       const btn = document.createElement('button');
@@ -74,7 +90,7 @@
       btn.innerText = f.label;
       btn.onclick = () => {
         currentFilter = f.key;
-        localStorage.setItem(`terraria_tracker_filter_${activeSheet}`, currentFilter);
+        localStorage.setItem('terraria_tracker_filter_combined', currentFilter);
         renderSubfilters();
         renderTree();
       };
@@ -100,20 +116,17 @@
     }
 
     if (currentFilter !== 'all') {
-      if (activeSheet === 't_gear') {
-        const c = (item.category || '').toLowerCase();
-        if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
-        if (currentFilter === 'melee' && c !== 'melee') return false;
-        if (currentFilter === 'ranged' && c !== 'ranged') return false;
-        if (currentFilter === 'magic' && c !== 'magic') return false;
-        if (currentFilter === 'summoner' && c !== 'summoner') return false;
-      } else {
-        const st = (item.stage || '').toLowerCase();
-        if (currentFilter === 'prehm' && st !== 'pre-hardmode') return false;
-        if (currentFilter === 'earlyhm' && st !== 'early hardmode') return false;
-        if (currentFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
-        if (currentFilter === 'endgame' && st !== 'endgame') return false;
-      }
+      const c = (item.category || '').toLowerCase();
+      const st = (item.stage || '').toLowerCase();
+      if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
+      else if (currentFilter === 'melee' && c !== 'melee') return false;
+      else if (currentFilter === 'ranged' && c !== 'ranged') return false;
+      else if (currentFilter === 'magic' && c !== 'magic') return false;
+      else if (currentFilter === 'summoner' && c !== 'summoner') return false;
+      else if (currentFilter === 'prehm' && st !== 'pre-hardmode') return false;
+      else if (currentFilter === 'earlyhm' && st !== 'early hardmode') return false;
+      else if (currentFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
+      else if (currentFilter === 'endgame' && st !== 'endgame') return false;
     }
 
     return true;
@@ -166,7 +179,7 @@
     tooltipEl.style.display = 'none';
   }
 
-  function drawConnectors(wrap, list, state) {
+  function drawConnectors(wrap, list, allStates) {
     const svg = wrap.querySelector('.tree-connectors-svg');
     if (!svg) return;
     svg.innerHTML = '';
@@ -202,25 +215,25 @@
     svg.appendChild(defs);
 
     list.forEach(item => {
-      const childEl = wrap.querySelector(`.tree-node[data-id="${item.id}"]`);
+      const childEl = wrap.querySelector(`.tree-node[data-sheet="${item._sheet}"][data-id="${item.id}"]`) || wrap.querySelector(`.tree-node[data-id="${item.id}"]`);
       if (!childEl || !Array.isArray(item.requires)) return;
 
       const cRect = childEl.getBoundingClientRect();
       const x2 = cRect.left - wrapRect.left + cRect.width / 2;
       const y2 = cRect.top - wrapRect.top - 2;
 
-      const allReqsDone = item.requires.every(r => !!state[r]);
-      const childDone = !!state[item.id];
+      const allReqsDone = item.requires.every(r => isItemDone(allStates, item._sheet, r));
+      const childDone = isItemDone(allStates, item._sheet, item.id);
 
       item.requires.forEach(reqId => {
-        const parentEl = wrap.querySelector(`.tree-node[data-id="${reqId}"]`);
+        const parentEl = wrap.querySelector(`.tree-node[data-sheet="${item._sheet}"][data-id="${reqId}"]`) || wrap.querySelector(`.tree-node[data-id="${reqId}"]`);
         if (!parentEl) return;
 
         const pRect = parentEl.getBoundingClientRect();
         const x1 = pRect.left - wrapRect.left + pRect.width / 2;
         const y1 = pRect.bottom - wrapRect.top + 2;
 
-        const parentDone = !!state[reqId];
+        const parentDone = isItemDone(allStates, item._sheet, reqId);
         let connState = 'locked';
         if (parentDone && childDone) connState = 'done';
         else if (allReqsDone && !childDone) connState = 'next';
@@ -250,8 +263,8 @@
     grid.className = 'terraria-tree-wrap';
     grid.innerHTML = '';
 
-    const list = TERRARIA_TRACKER_DATA[activeSheet] || [];
-    const state = getSheetState(activeSheet);
+    const list = getCombinedList();
+    const allStates = getAllStates();
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'tree-connectors-svg');
@@ -283,9 +296,9 @@
       nodesRow.className = 'tree-nodes-row';
 
       tierItems.forEach(item => {
-        const isDone = !!state[item.id];
+        const isDone = isItemDone(allStates, item._sheet, item.id);
         const reqs = Array.isArray(item.requires) ? item.requires : [];
-        const isReady = !isDone && reqs.every(r => !!state[r]);
+        const isReady = !isDone && reqs.every(r => isItemDone(allStates, item._sheet, r));
         const isMatch = matchesFilterAndSearch(item);
 
         let statusClass = isDone ? 'is-done' : (isReady ? 'is-next' : 'is-locked');
@@ -298,6 +311,7 @@
         const node = document.createElement('div');
         node.className = `tree-node ${statusClass}`;
         node.dataset.id = item.id;
+        node.dataset.sheet = item._sheet;
         node.setAttribute('aria-label', item.name);
         node.innerHTML = `
           ${iconHtml}
@@ -308,7 +322,7 @@
           e.stopPropagation();
           const newDone = !isDone;
           lastInteractedId = item.id;
-          setItemState(activeSheet, item.id, newDone);
+          setItemState(item._sheet, item.id, newDone);
           updateProgressBar();
           renderTree();
         };
@@ -336,7 +350,7 @@
 
     grid.appendChild(tiersContainer);
 
-    requestAnimationFrame(() => drawConnectors(grid, list, state));
+    requestAnimationFrame(() => drawConnectors(grid, list, allStates));
   }
 
   document.addEventListener('click', (e) => {
@@ -349,29 +363,17 @@
   function renderSheet() {
     lastInteractedId = null;
     hideTooltip();
-    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.sheet === activeSheet));
     renderSubfilters();
     renderTree();
     updateProgressBar();
   }
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeSheet = btn.dataset.sheet;
-      localStorage.setItem('terraria_active_tracker_sheet', activeSheet);
-      currentFilter = localStorage.getItem(`terraria_tracker_filter_${activeSheet}`) || 'all';
-      currentSearch = '';
-      if (searchInput) searchInput.value = '';
-      renderSheet();
-    });
-  });
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
       if (currentSearch && currentFilter !== 'all') {
         currentFilter = 'all';
-        localStorage.setItem(`terraria_tracker_filter_${activeSheet}`, 'all');
+        localStorage.setItem('terraria_tracker_filter_combined', 'all');
         renderSubfilters();
       }
       renderTree();
@@ -385,7 +387,7 @@
     resizeTimer = setTimeout(() => {
       const wrap = document.getElementById('tracker-items-grid');
       if (wrap && wrap.classList.contains('terraria-tree-wrap')) {
-        drawConnectors(wrap, TERRARIA_TRACKER_DATA[activeSheet] || [], getSheetState(activeSheet));
+        drawConnectors(wrap, getCombinedList(), getAllStates());
       }
     }, 80);
   });
