@@ -140,7 +140,6 @@
       </div>
       ${item.source ? `<div class="tree-node-source">${item.source}</div>` : ''}
       ${item.notes ? `<div class="tree-node-notes">${item.notes}</div>` : ''}
-      <div class="tree-tooltip-hint">${isDone ? 'Click icon to unmark' : 'Click icon to mark finished'}</div>
     `;
 
     tooltipEl.style.display = 'flex';
