@@ -319,7 +319,12 @@
     const sortedTiers = Array.from(tierMap.keys()).sort((a, b) => a - b);
 
     sortedTiers.forEach(tierNum => {
-      const tierItems = tierMap.get(tierNum);
+      let tierItems = tierMap.get(tierNum);
+      if (currentFilter !== 'all' || currentSearch) {
+        tierItems = tierItems.filter(item => matchesFilterAndSearch(item));
+      }
+      if (!tierItems.length) return;
+
       const tierRow = document.createElement('div');
       tierRow.className = 'tree-tier-row';
 
