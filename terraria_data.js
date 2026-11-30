@@ -135,7 +135,7 @@ const TERRARIA_TRACKER_DATA = {
     },
     {
       "id": "tp_mobility_first",
-      "name": "Early Mobility Trio",
+      "name": "Hermes / Flurry / Sailfish Boots",
       "stage": "Pre-Hardmode",
       "category": "Prep & Exploration",
       "emoji": "🥾",
@@ -143,7 +143,31 @@ const TERRARIA_TRACKER_DATA = {
       "tier": 1,
       "requires": [],
       "source": "Surface Chests, Underground Gold Chests, Ice/Desert Chests",
-      "notes": "Grab Hermes/Flurry/Sailfish Boots + Cloud/Blizzard/Sandstorm in a Bottle + a Gem Hook (or Web Slinger)."
+      "notes": "Essential sprint boots. Upgrade later with Rocket Boots at Tinkerer's Workshop."
+    },
+    {
+      "id": "tp_cloud_bottle",
+      "name": "Cloud / Blizzard / Sandstorm in a Bottle",
+      "stage": "Pre-Hardmode",
+      "category": "Prep & Exploration",
+      "emoji": "☁️",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Cloud_in_a_Bottle.png",
+      "tier": 1,
+      "requires": [],
+      "source": "Underground Gold Chests, Ice Chests, or Pyramid Chests",
+      "notes": "Double jump for dodging boss attacks and exploring caves."
+    },
+    {
+      "id": "tp_gem_hook",
+      "name": "Gem Hook / Grappling Hook",
+      "stage": "Pre-Hardmode",
+      "category": "Prep & Exploration",
+      "emoji": "🪝",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Grappling_Hook.png",
+      "tier": 1,
+      "requires": [],
+      "source": "15 Gems (Amethyst–Diamond) at Anvil, or Hook + 3 Chains",
+      "notes": "Grapple onto walls/platforms, reset fall damage, and zip around arenas."
     },
     {
       "id": "tp_magic_mirror",
