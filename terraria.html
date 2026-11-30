@@ -9,32 +9,28 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=10.25">
+  <link rel="stylesheet" href="styles.css?v=10.26">
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body class="view-tracker game-terraria">
   <!-- Header -->
   <header>
-    <div class="header-main-row">
+    <div class="header-main-row" style="justify-content: space-between; align-items: center;">
       <a href="index.html" class="app-logo terraria-mode" title="Click to switch to Stardew Valley Tracker" style="text-decoration: none;">
         <span class="app-logo-emoji">🌳</span>
         <span class="app-logo-text">Terraria Tracker</span>
       </a>
+      <div id="tracker-subfilters" class="tracker-subfilters"></div>
     </div>
   </header>
 
   <!-- Main Terraria Tracker Layout -->
   <main class="main-container" id="tracker-main-view" style="display: flex;">
-    <!-- Filter Bar -->
-    <div class="tracker-filter-bar">
-      <div id="tracker-subfilters" class="tracker-subfilters"></div>
-    </div>
-
     <!-- Items Grid -->
     <div id="tracker-items-grid" class="tracker-grid"></div>
   </main>
 
-  <script src="terraria_data.js?v=10.25"></script>
-  <script src="terraria.js?v=10.25"></script>
+  <script src="terraria_data.js?v=10.26"></script>
+  <script src="terraria.js?v=10.26"></script>
 </body>
 </html>
