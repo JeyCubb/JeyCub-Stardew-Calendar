@@ -836,16 +836,76 @@ const TERRARIA_TRACKER_DATA = {
       "notes": "Great ranged-melee options for taking down Queen Slime and the Mechanical Bosses."
     },
     {
+      "id": "tg_melee_nights_edge",
+      "name": "Night's Edge",
+      "stage": "Pre-Hardmode",
+      "category": "Melee",
+      "emoji": "🗡️",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Night%27s_Edge.png",
+      "tier": 3,
+      "requires": [],
+      "source": "Light's Bane/Blood Butcherer + Muramasa + Blade of Grass + Volcano (Demon/Crimson Altar)",
+      "notes": "Best Pre-Hardmode sword. Upgraded later into True Night's Edge."
+    },
+    {
+      "id": "tg_melee_excalibur",
+      "name": "Excalibur",
+      "stage": "Early Hardmode",
+      "category": "Melee",
+      "emoji": "⚔️",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Excalibur.png",
+      "tier": 5,
+      "requires": ["tg_melee_early_hm"],
+      "source": "12 Hallowed Bars (at Mythril/Orichalcum Anvil)",
+      "notes": "Strong post-Mech sword. Upgraded later into True Excalibur."
+    },
+    {
+      "id": "tg_melee_true_nights_edge",
+      "name": "True Night's Edge",
+      "stage": "Hardmode",
+      "category": "Melee",
+      "emoji": "🟣",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/True_Night%27s_Edge.png",
+      "tier": 6,
+      "requires": ["tg_melee_nights_edge"],
+      "source": "Night's Edge + 20 Soul of Fright + 20 Soul of Might + 20 Soul of Sight (Mythril/Orichalcum Anvil)",
+      "notes": "Fires spinning projectile waves. Combined with True Excalibur for Terra Blade."
+    },
+    {
+      "id": "tg_melee_true_excalibur",
+      "name": "True Excalibur",
+      "stage": "Hardmode",
+      "category": "Melee",
+      "emoji": "✨",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/True_Excalibur.png",
+      "tier": 6,
+      "requires": ["tg_melee_excalibur"],
+      "source": "Excalibur + 24 Chlorophyte Bars (at Mythril/Orichalcum Anvil)",
+      "notes": "Massive golden slash arc. Combined with True Night's Edge for Terra Blade."
+    },
+    {
       "id": "tg_melee_terra_blade",
       "name": "Terra Blade / Influx Waver",
       "stage": "Hardmode",
       "category": "Melee",
       "emoji": "⚔️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Terra_Blade.png",
-      "tier": 2,
-      "requires": ["tg_melee_early_hm"],
+      "tier": 7,
+      "requires": ["tg_melee_true_nights_edge", "tg_melee_true_excalibur"],
       "source": "True Excalibur + True Night's Edge + Broken Hero Sword / Martian Saucer",
       "notes": "Melts Golem, events, and Lunatic Cultist. Key ingredient for the Zenith."
+    },
+    {
+      "id": "tg_melee_zenith",
+      "name": "Zenith",
+      "stage": "Endgame",
+      "category": "Melee",
+      "emoji": "🌌",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Zenith.png",
+      "tier": 10,
+      "requires": ["tg_melee_terra_blade"],
+      "source": "Terra Blade + Meowmere + Star Wrath + Influx Waver + Horseman's Blade + Seedler + Starfury + Bee Keeper + Enchanted Sword + Copper Shortsword (Mythril/Orichalcum Anvil)",
+      "notes": "Ultimate endgame weapon in Terraria."
     },
     {
       "id": "tg_melee_pillar",
