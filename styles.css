@@ -212,7 +212,20 @@ body.game-terraria .tracker-search-input {
 
 .tree-edge.edge-highlight {
   stroke-width: 3.2;
+  opacity: 1;
   filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65));
+}
+
+.tree-edge.is-flow-dimmed {
+  opacity: 0.1;
+}
+
+.tree-node.is-flow-dimmed {
+  opacity: 0.2;
+}
+
+.tree-node.is-flow-active {
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75), 0 0 14px rgba(250, 204, 21, 0.35);
 }
 
 .tree-tiers-container {

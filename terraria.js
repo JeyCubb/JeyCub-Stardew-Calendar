@@ -240,9 +240,53 @@
   }
 
   function highlightRelated(wrap, itemId, active) {
-    wrap.querySelectorAll('.tree-edge').forEach(edge => {
-      const isRelated = edge.dataset.from === itemId || edge.dataset.to === itemId;
-      edge.classList.toggle('edge-highlight', active && isRelated);
+    if (!active) {
+      wrap.querySelectorAll('.tree-edge').forEach(edge => {
+        edge.classList.remove('edge-highlight', 'is-flow-dimmed');
+      });
+      wrap.querySelectorAll('.tree-node').forEach(node => {
+        node.classList.remove('is-flow-active', 'is-flow-dimmed');
+      });
+      return;
+    }
+
+    const relatedNodes = new Set([itemId]);
+    const edges = Array.from(wrap.querySelectorAll('.tree-edge'));
+
+    // Trace upstream (ancestors)
+    const upQueue = [itemId];
+    while (upQueue.length) {
+      const curr = upQueue.shift();
+      edges.forEach(edge => {
+        if (edge.dataset.to === curr && !relatedNodes.has(edge.dataset.from)) {
+          relatedNodes.add(edge.dataset.from);
+          upQueue.push(edge.dataset.from);
+        }
+      });
+    }
+
+    // Trace downstream (descendants)
+    const downQueue = [itemId];
+    while (downQueue.length) {
+      const curr = downQueue.shift();
+      edges.forEach(edge => {
+        if (edge.dataset.from === curr && !relatedNodes.has(edge.dataset.to)) {
+          relatedNodes.add(edge.dataset.to);
+          downQueue.push(edge.dataset.to);
+        }
+      });
+    }
+
+    edges.forEach(edge => {
+      const isRelated = relatedNodes.has(edge.dataset.from) && relatedNodes.has(edge.dataset.to);
+      edge.classList.toggle('edge-highlight', isRelated);
+      edge.classList.toggle('is-flow-dimmed', !isRelated);
+    });
+
+    wrap.querySelectorAll('.tree-node').forEach(node => {
+      const isRelated = relatedNodes.has(node.dataset.id);
+      node.classList.toggle('is-flow-active', isRelated);
+      node.classList.toggle('is-flow-dimmed', !isRelated);
     });
   }
 
