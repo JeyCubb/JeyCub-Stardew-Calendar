@@ -110,11 +110,10 @@
     if (currentFilter !== 'all') {
       const c = (item.category || '').toLowerCase();
       const st = (item.stage || '').toLowerCase();
-      if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
-      else if (currentFilter === 'melee' && c !== 'melee') return false;
-      else if (currentFilter === 'ranged' && c !== 'ranged') return false;
-      else if (currentFilter === 'magic' && c !== 'magic') return false;
-      else if (currentFilter === 'summoner' && c !== 'summoner') return false;
+      const classCategories = ['melee', 'ranged', 'magic', 'summoner'];
+      if (classCategories.includes(currentFilter)) {
+        if (classCategories.includes(c) && c !== currentFilter) return false;
+      } else if (currentFilter === 'mobility' && !c.includes('mobility')) return false;
       else if (currentFilter === 'prehm' && st !== 'pre-hardmode') return false;
       else if (currentFilter === 'earlyhm' && st !== 'early hardmode') return false;
       else if (currentFilter === 'hardmode' && st !== 'hardmode' && st !== 'early hardmode') return false;
