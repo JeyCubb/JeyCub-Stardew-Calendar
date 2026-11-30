@@ -185,19 +185,19 @@
     const arrowColors = {
       done: '#4ade80',
       next: '#facc15',
-      locked: 'rgba(148, 163, 184, 0.35)'
+      locked: 'rgba(148, 163, 184, 0.28)'
     };
     Object.entries(arrowColors).forEach(([key, color]) => {
       const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
       marker.setAttribute('id', `arrow-${key}`);
       marker.setAttribute('viewBox', '0 0 10 10');
-      marker.setAttribute('refX', '8');
+      marker.setAttribute('refX', '7');
       marker.setAttribute('refY', '5');
-      marker.setAttribute('markerWidth', '5');
-      marker.setAttribute('markerHeight', '5');
+      marker.setAttribute('markerWidth', '6');
+      marker.setAttribute('markerHeight', '6');
       marker.setAttribute('orient', 'auto-start-reverse');
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M 0 1.5 L 8 5 L 0 8.5 z');
+      path.setAttribute('d', 'M 0 1.2 L 8 5 L 0 8.8 L 2.2 5 z');
       path.setAttribute('fill', color);
       marker.appendChild(path);
       defs.appendChild(marker);
@@ -209,9 +209,6 @@
       if (!childEl || !Array.isArray(item.requires)) return;
 
       const cRect = childEl.getBoundingClientRect();
-      const x2 = cRect.left - wrapRect.left + cRect.width / 2;
-      const y2 = cRect.top - wrapRect.top - 2;
-
       const allReqsDone = item.requires.every(r => isItemDone(allStates, item._sheet, r));
       const childDone = isItemDone(allStates, item._sheet, item.id);
 
@@ -220,17 +217,35 @@
         if (!parentEl) return;
 
         const pRect = parentEl.getBoundingClientRect();
-        const x1 = pRect.left - wrapRect.left + pRect.width / 2;
-        const y1 = pRect.bottom - wrapRect.top + 2;
+        const sameRow = Math.abs((pRect.top + pRect.height / 2) - (cRect.top + cRect.height / 2)) < 24;
+
+        let d = '';
+        if (sameRow) {
+          const leftToRight = pRect.left < cRect.left;
+          const x1 = (leftToRight ? pRect.right : pRect.left) - wrapRect.left + (leftToRight ? 2 : -2);
+          const y1 = pRect.top - wrapRect.top + pRect.height / 2;
+          const x2 = (leftToRight ? cRect.left : cRect.right) - wrapRect.left + (leftToRight ? -5 : 5);
+          const y2 = cRect.top - wrapRect.top + cRect.height / 2;
+          const arcY = Math.min(y1, y2) - Math.min(24, Math.abs(x2 - x1) * 0.18);
+          const midX = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} Q ${midX} ${arcY}, ${x2} ${y2}`;
+        } else {
+          const x1 = pRect.left - wrapRect.left + pRect.width / 2;
+          const y1 = pRect.bottom - wrapRect.top + 2;
+          const x2 = cRect.left - wrapRect.left + cRect.width / 2;
+          const y2 = cRect.top - wrapRect.top - 5;
+          const dy = y2 - y1;
+          const cOffset = Math.max(22, Math.abs(dy) * 0.48);
+          d = `M ${x1} ${y1} C ${x1} ${y1 + cOffset}, ${x2} ${y2 - cOffset}, ${x2} ${y2}`;
+        }
 
         const parentDone = isItemDone(allStates, item._sheet, reqId);
         let connState = 'locked';
         if (parentDone && childDone) connState = 'done';
         else if (allReqsDone && !childDone) connState = 'next';
 
-        const midY = y1 + (y2 - y1) * 0.5;
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+        path.setAttribute('d', d);
         path.setAttribute('class', `tree-edge tree-edge-${connState}`);
         path.setAttribute('data-from', reqId);
         path.setAttribute('data-to', item.id);

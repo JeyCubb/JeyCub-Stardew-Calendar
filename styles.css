@@ -193,21 +193,33 @@ body.game-terraria .tracker-search-input {
 
 .tree-edge {
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
 }
 
 .tree-edge-done {
-  stroke: rgba(74, 222, 128, 0.75);
+  stroke: rgba(74, 222, 128, 0.8);
+  stroke-width: 2.1;
 }
 
 .tree-edge-next {
-  stroke: rgba(250, 204, 21, 0.85);
-  stroke-dasharray: 5 4;
+  stroke: rgba(250, 204, 21, 0.9);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  animation: flowDash 1.4s linear infinite;
 }
 
 .tree-edge-locked {
-  stroke: rgba(148, 163, 184, 0.25);
+  stroke: rgba(148, 163, 184, 0.16);
+  stroke-width: 1.4;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -22;
+  }
 }
 
 * {
