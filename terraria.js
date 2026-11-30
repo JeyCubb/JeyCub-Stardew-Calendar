@@ -1,32 +1,24 @@
-// Standalone Terraria Progression Tree Tracker
+// Standalone Terraria Icon Progression Tree Tracker
 (function () {
-  const SHEET_META = {
-    t_progression: {
-      title: '🗺️ Terraria Playthrough Tree',
-      desc: 'Follow the tree from top to bottom. Highlighted "Next Up" nodes are ready to tackle — click any node to mark it finished.'
-    },
-    t_bosses: {
-      title: '💀 Terraria Boss Order Tree',
-      desc: 'Recommended solo boss progression from Pre-Hardmode to Moon Lord. Click any boss to mark it defeated.'
-    },
-    t_events: {
-      title: '⚔️ Events, Invasions & Key NPCs Tree',
-      desc: 'Unlock order for invasions, moon events, and essential town NPCs.'
-    },
-    t_gear: {
-      title: '🛡️ Gear & Class Upgrade Tree',
-      desc: 'Follow your class and mobility upgrade paths from Early Hardmode through Endgame Pillars.'
-    }
-  };
-
   let activeSheet = localStorage.getItem('terraria_active_tracker_sheet') || 't_progression';
   if (!TERRARIA_TRACKER_DATA[activeSheet]) activeSheet = 't_progression';
 
   let currentFilter = localStorage.getItem(`terraria_tracker_filter_${activeSheet}`) || 'all';
   let currentSearch = '';
+  let lastInteractedId = null;
 
   const tabBtns = document.querySelectorAll('.tracker-tab-btn');
   const searchInput = document.getElementById('tracker-search-input');
+
+  // Shared floating description popover
+  let tooltipEl = document.getElementById('tree-tooltip');
+  if (!tooltipEl) {
+    tooltipEl = document.createElement('div');
+    tooltipEl.id = 'tree-tooltip';
+    tooltipEl.className = 'tree-tooltip';
+    tooltipEl.style.display = 'none';
+    document.body.appendChild(tooltipEl);
+  }
 
   function getSheetState(sheetKey) {
     try {
@@ -50,9 +42,7 @@
     const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
     const countEl = document.getElementById('tracker-progress-count');
-    const barEl = document.getElementById('tracker-progress-bar');
     if (countEl) countEl.innerText = `${completed} / ${total} (${percent}%)`;
-    if (barEl) barEl.style.width = `${percent}%`;
   }
 
   function renderSubfilters() {
@@ -129,6 +119,53 @@
     return true;
   }
 
+  function showTooltip(nodeEl, item, isDone, isReady) {
+    const stageColor = getStageColor(item.stage);
+    const statusHtml = isDone
+      ? '<span class="tree-status-pill done">✓ Finished</span>'
+      : (isReady
+        ? '<span class="tree-status-pill next">★ Next Up</span>'
+        : '<span class="tree-status-pill locked">Locked</span>');
+
+    tooltipEl.innerHTML = `
+      <div class="tree-tooltip-header">
+        <div>
+          <div class="tree-node-stage" style="color: ${stageColor};">${item.stage || ''}${item.category ? ` • ${item.category}` : ''}</div>
+          <div class="tree-tooltip-title">${item.name}</div>
+        </div>
+        ${statusHtml}
+      </div>
+      ${item.source ? `<div class="tree-node-source">${item.source}</div>` : ''}
+      ${item.notes ? `<div class="tree-node-notes">${item.notes}</div>` : ''}
+      <div class="tree-tooltip-hint">${isDone ? 'Click icon to unmark' : 'Click icon to mark finished'}</div>
+    `;
+
+    tooltipEl.style.display = 'flex';
+    tooltipEl.style.visibility = 'hidden';
+
+    const rect = nodeEl.getBoundingClientRect();
+    const tw = tooltipEl.offsetWidth || 270;
+    const th = tooltipEl.offsetHeight || 120;
+    const pad = 10;
+
+    let left = rect.left + rect.width / 2 - tw / 2;
+    if (left < pad) left = pad;
+    if (left + tw > window.innerWidth - pad) left = window.innerWidth - tw - pad;
+
+    let top = rect.bottom + 8;
+    if (top + th > window.innerHeight - pad) {
+      top = Math.max(pad, rect.top - th - 8);
+    }
+
+    tooltipEl.style.left = `${left}px`;
+    tooltipEl.style.top = `${top}px`;
+    tooltipEl.style.visibility = 'visible';
+  }
+
+  function hideTooltip() {
+    tooltipEl.style.display = 'none';
+  }
+
   function drawConnectors(wrap, list, state) {
     const svg = wrap.querySelector('.tree-connectors-svg');
     if (!svg) return;
@@ -153,8 +190,8 @@
       marker.setAttribute('viewBox', '0 0 10 10');
       marker.setAttribute('refX', '8');
       marker.setAttribute('refY', '5');
-      marker.setAttribute('markerWidth', '6');
-      marker.setAttribute('markerHeight', '6');
+      marker.setAttribute('markerWidth', '5');
+      marker.setAttribute('markerHeight', '5');
       marker.setAttribute('orient', 'auto-start-reverse');
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M 0 1.5 L 8 5 L 0 8.5 z');
@@ -223,7 +260,6 @@
     const tiersContainer = document.createElement('div');
     tiersContainer.className = 'tree-tiers-container';
 
-    // Group items by tier
     const tierMap = new Map();
     list.forEach(item => {
       const t = item.tier || 1;
@@ -255,12 +291,6 @@
         let statusClass = isDone ? 'is-done' : (isReady ? 'is-next' : 'is-locked');
         if (!isMatch) statusClass += ' is-dimmed';
 
-        const statusBadge = isDone
-          ? '<span class="tree-status-pill done">✓ Finished</span>'
-          : (isReady
-            ? '<span class="tree-status-pill next">★ Next Up</span>'
-            : '<span class="tree-status-pill locked">Locked</span>');
-
         const iconHtml = item.img
           ? `<img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="tracker-card-emoji" style="display: none;">${item.emoji || '🌳'}</span>`
           : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
@@ -268,26 +298,36 @@
         const node = document.createElement('div');
         node.className = `tree-node ${statusClass}`;
         node.dataset.id = item.id;
-        node.title = [item.stage, item.source, item.notes].filter(Boolean).join(' • ');
+        node.setAttribute('aria-label', item.name);
         node.innerHTML = `
-          <div class="tree-node-top">
-            <div class="tracker-card-icon tree-node-icon">${iconHtml}</div>
-            <div class="tree-node-meta">
-              <div class="tree-node-title">${item.name}</div>
-            </div>
-            ${statusBadge}
-          </div>
+          ${iconHtml}
+          ${isDone ? '<span class="tree-node-check">✓</span>' : ''}
         `;
 
-        node.onclick = () => {
-          setItemState(activeSheet, item.id, !isDone);
+        node.onclick = (e) => {
+          e.stopPropagation();
+          const newDone = !isDone;
+          lastInteractedId = item.id;
+          setItemState(activeSheet, item.id, newDone);
           updateProgressBar();
           renderTree();
         };
-        node.onmouseenter = () => highlightRelated(grid, item.id, true);
-        node.onmouseleave = () => highlightRelated(grid, item.id, false);
+        node.onmouseenter = () => {
+          highlightRelated(grid, item.id, true);
+          showTooltip(node, item, isDone, isReady);
+        };
+        node.onmouseleave = () => {
+          highlightRelated(grid, item.id, false);
+          if (lastInteractedId !== item.id) {
+            hideTooltip();
+          }
+        };
 
         nodesRow.appendChild(node);
+
+        if (lastInteractedId === item.id) {
+          requestAnimationFrame(() => showTooltip(node, item, isDone, isReady));
+        }
       });
 
       tierRow.appendChild(nodesRow);
@@ -296,17 +336,19 @@
 
     grid.appendChild(tiersContainer);
 
-    // Draw SVG edges after layout settles
     requestAnimationFrame(() => drawConnectors(grid, list, state));
   }
 
-  function renderSheet() {
-    const meta = SHEET_META[activeSheet] || SHEET_META.t_progression;
-    const titleEl = document.getElementById('tracker-sheet-title');
-    const descEl = document.getElementById('tracker-sheet-desc');
-    if (titleEl) titleEl.innerText = meta.title;
-    if (descEl) descEl.innerText = meta.desc;
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.tree-node')) {
+      lastInteractedId = null;
+      hideTooltip();
+    }
+  });
 
+  function renderSheet() {
+    lastInteractedId = null;
+    hideTooltip();
     tabBtns.forEach(b => b.classList.toggle('active', b.dataset.sheet === activeSheet));
     renderSubfilters();
     renderTree();
@@ -338,6 +380,7 @@
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
+    hideTooltip();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const wrap = document.getElementById('tracker-items-grid');
