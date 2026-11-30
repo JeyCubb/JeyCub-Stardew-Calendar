@@ -1028,16 +1028,28 @@ const TERRARIA_TRACKER_DATA = {
       "notes": "Space Gun costs 0 mana with Meteor Armor; Demon Scythe shreds Skeletron and Wall of Flesh."
     },
     {
+      "id": "tg_summon_snapthorn_flinx",
+      "name": "Snapthorn & Flinx Staff",
+      "stage": "Pre-Hardmode",
+      "category": "Summoner",
+      "emoji": "🐾",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Flinx_Staff.png",
+      "tier": 3,
+      "requires": [],
+      "source": "Jungle (Snapthorn) + Flinx Fur & Gold/Platinum Bars (Flinx Staff)",
+      "notes": "Best Pre-Boss Summoner setup for King Slime and Eye of Cthulhu (pair with Flinx Fur Coat)."
+    },
+    {
       "id": "tg_summon_snapthorn_imp",
-      "name": "Snapthorn & Imp Staff",
+      "name": "Imp Staff",
       "stage": "Pre-Hardmode",
       "category": "Summoner",
       "emoji": "🔥",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Imp_Staff.png",
       "tier": 5,
-      "requires": [],
-      "source": "Jungle (Snapthorn) + 17 Hellstone Bars (Imp Staff)",
-      "notes": "Best Pre-Hardmode whip + minion combo for Skeletron and Wall of Flesh."
+      "requires": ["tg_summon_snapthorn_flinx"],
+      "source": "17 Hellstone Bars (at Iron/Lead Anvil)",
+      "notes": "Best Pre-Hardmode minion for Skeletron and Wall of Flesh."
     },
     {
       "id": "tg_ranged_daedalus_onyx",
