@@ -52,7 +52,8 @@
   }
 
   function isItemDone(allStates, sheetKey, itemId) {
-    return !!(allStates[sheetKey] && allStates[sheetKey][itemId]);
+    if (allStates[sheetKey] && allStates[sheetKey][itemId]) return true;
+    return SHEET_KEYS.some(k => !!(allStates[k] && allStates[k][itemId]));
   }
 
   function renderSubfilters() {
