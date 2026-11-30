@@ -426,5 +426,16 @@
     }, 80);
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      window.scrollBy({ top: 180, behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      window.scrollBy({ top: -180, behavior: 'smooth' });
+    }
+  });
+
   renderSheet();
 })();
