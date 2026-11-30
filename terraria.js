@@ -60,29 +60,7 @@
     if (!container) return;
     container.innerHTML = '';
 
-    const filters = [
-      { key: 'all', label: 'All' },
-      { key: 'prehm', label: '🌱 Pre-Hardmode' },
-      { key: 'earlyhm', label: '⚡ Early Hardmode' },
-      { key: 'hardmode', label: '🔥 Hardmode' },
-      { key: 'endgame', label: '🌌 Endgame' },
-      { key: 'mobility', label: '🪽 Mobility & Utility' }
-    ];
-
     const classKeys = ['melee', 'ranged', 'magic', 'summoner'];
-
-    filters.forEach(f => {
-      const btn = document.createElement('button');
-      btn.className = `tracker-subfilter-btn ${currentFilter === f.key ? 'active' : ''}`;
-      btn.innerText = f.label;
-      btn.onclick = () => {
-        currentFilter = f.key;
-        localStorage.setItem('terraria_tracker_filter_combined', currentFilter);
-        renderSubfilters();
-        renderTree();
-      };
-      container.appendChild(btn);
-    });
 
     const classSelect = document.createElement('select');
     classSelect.className = `tracker-subfilter-btn tracker-class-select ${classKeys.includes(currentFilter) ? 'active' : ''}`;
