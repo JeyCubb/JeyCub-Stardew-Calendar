@@ -66,12 +66,10 @@
       { key: 'earlyhm', label: '⚡ Early Hardmode' },
       { key: 'hardmode', label: '🔥 Hardmode' },
       { key: 'endgame', label: '🌌 Endgame' },
-      { key: 'mobility', label: '🪽 Mobility & Utility' },
-      { key: 'melee', label: '⚔️ Melee' },
-      { key: 'ranged', label: '🏹 Ranged' },
-      { key: 'magic', label: '🔮 Magic' },
-      { key: 'summoner', label: '🐉 Summoner' }
+      { key: 'mobility', label: '🪽 Mobility & Utility' }
     ];
+
+    const classKeys = ['melee', 'ranged', 'magic', 'summoner'];
 
     filters.forEach(f => {
       const btn = document.createElement('button');
@@ -85,6 +83,33 @@
       };
       container.appendChild(btn);
     });
+
+    const classSelect = document.createElement('select');
+    classSelect.className = `tracker-subfilter-btn tracker-class-select ${classKeys.includes(currentFilter) ? 'active' : ''}`;
+    classSelect.setAttribute('aria-label', 'Filter by class');
+    const classOptions = [
+      { key: 'all', label: '⚔️ Class: All' },
+      { key: 'melee', label: '⚔️ Melee' },
+      { key: 'ranged', label: '🏹 Ranged' },
+      { key: 'magic', label: '🔮 Magic' },
+      { key: 'summoner', label: '🐉 Summoner' }
+    ];
+    classOptions.forEach(opt => {
+      const option = document.createElement('option');
+      option.value = opt.key;
+      option.textContent = opt.label;
+      if (classKeys.includes(currentFilter) && currentFilter === opt.key) {
+        option.selected = true;
+      }
+      classSelect.appendChild(option);
+    });
+    classSelect.onchange = () => {
+      currentFilter = classSelect.value;
+      localStorage.setItem('terraria_tracker_filter_combined', currentFilter);
+      renderSubfilters();
+      renderTree();
+    };
+    container.appendChild(classSelect);
   }
 
   function getStageColor(stage) {
