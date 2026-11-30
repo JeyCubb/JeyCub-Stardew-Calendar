@@ -442,8 +442,8 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "👁️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Eye_of_Cthulhu.png",
-      "tier": 1,
-      "requires": [],
+      "tier": 4,
+      "requires": ["tp_early_armor"],
       "source": "Suspicious Looking Eye at night (or spawns naturally at 200+ HP)",
       "notes": "Fight on a long platform arena with Campfires + Sunflowers. Drops Demonite/Crimtane Ore and Shield of Cthulhu (Expert+)."
     },
