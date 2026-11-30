@@ -428,11 +428,13 @@ body.game-terraria .tracker-search-input {
 }
 
 .tree-node.is-locked {
-  opacity: 0.78;
+  opacity: 0.28;
+  filter: grayscale(0.9);
 }
 
 .tree-node.is-locked:hover {
-  opacity: 1;
+  opacity: 0.85;
+  filter: grayscale(0.2);
 }
 
 .tree-node.is-dimmed {
