@@ -1088,6 +1088,78 @@ const TERRARIA_TRACKER_DATA = {
       "notes": "Best-in-slot endgame weapons for Magic, Ranged, and Summoner."
     },
     {
+      "id": "tg_armor_prehm_boss",
+      "name": "Molten / Necro / Jungle / Obsidian Armor",
+      "stage": "Pre-Hardmode",
+      "category": "Mobility & Utility",
+      "emoji": "🛡️",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Molten_armor.png",
+      "tier": 3,
+      "requires": [],
+      "source": "Hellstone (Melee) / Bones+Cobweb (Ranged) / Jungle (Magic) / Obsidian+Silk (Summoner)",
+      "notes": "Best Pre-Hardmode class armors for Wall of Flesh and entering Hardmode."
+    },
+    {
+      "id": "tg_armor_adamantite_titanium",
+      "name": "Adamantite / Titanium Armor",
+      "stage": "Early Hardmode",
+      "category": "Mobility & Utility",
+      "emoji": "🛡️",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_armor.png",
+      "tier": 5,
+      "requires": ["tg_armor_prehm_boss"],
+      "source": "Adamantite or Titanium Bars (at Mythril/Orichalcum Anvil)",
+      "notes": "Top Hardmode ore armor for defeating the Mechanical Bosses."
+    },
+    {
+      "id": "tg_armor_hallowed",
+      "name": "Hallowed Armor",
+      "stage": "Early Hardmode",
+      "category": "Mobility & Utility",
+      "emoji": "✨",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_armor.png",
+      "tier": 5,
+      "requires": ["tg_armor_adamantite_titanium"],
+      "source": "Hallowed Bars from Mechanical Bosses (at Mythril/Orichalcum Anvil)",
+      "notes": "Holy Protection set bonus grants a free dodge every 30s. Great through Plantera."
+    },
+    {
+      "id": "tg_armor_post_plantera",
+      "name": "Turtle / Shroomite / Spectre / Spooky Armor",
+      "stage": "Hardmode",
+      "category": "Mobility & Utility",
+      "emoji": "🐢",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Shroomite_armor.png",
+      "tier": 7,
+      "requires": ["tg_armor_hallowed"],
+      "source": "Chlorophyte + Turtle Shells / Glowing Mushrooms / Ectoplasm / Spooky Wood",
+      "notes": "Post-Plantera class armors for Golem, Duke Fishron, and Empress of Light."
+    },
+    {
+      "id": "tg_armor_beetle",
+      "name": "Beetle Armor",
+      "stage": "Hardmode",
+      "category": "Melee",
+      "emoji": "🪲",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_armor.png",
+      "tier": 8,
+      "requires": ["tg_armor_post_plantera"],
+      "source": "Turtle Armor + Beetle Husks from Golem (at Mythril/Orichalcum Anvil)",
+      "notes": "Highest pre-Moon Lord defense (Shell) or massive melee speed/damage (Scale Mail)."
+    },
+    {
+      "id": "tg_armor_lunar",
+      "name": "Solar / Vortex / Nebula / Stardust Armor",
+      "stage": "Endgame",
+      "category": "Mobility & Utility",
+      "emoji": "🌌",
+      "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_armor.png",
+      "tier": 10,
+      "requires": ["tg_armor_beetle"],
+      "source": "Lunar Fragments + Luminite Bars (at Ancient Manipulator)",
+      "notes": "Best-in-slot endgame armor for each class."
+    },
+    {
       "id": "tg_melee_nights_edge",
       "name": "Night's Edge",
       "stage": "Pre-Hardmode",
