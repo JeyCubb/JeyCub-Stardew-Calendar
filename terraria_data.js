@@ -44,7 +44,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🪙",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Gold_Ore.png",
-      "tier": 1,
+      "tier": 2,
       "requires": ["tp_furnace"],
       "source": "Underground & Cavern layers",
       "notes": "Best Pre-Hardmode ore for armor, pickaxe, and early boss prep."
@@ -56,7 +56,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🔧",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Tinkerer%27s_Workshop.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tp_iron_anvil"],
       "source": "Bought from Goblin Tinkerer (10 Gold)",
       "notes": "Combines accessories (e.g., Spectre Boots, Lightning Boots, Ankh Shield)."
@@ -68,7 +68,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🌋",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Hellforge.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tp_iron_anvil"],
       "source": "Hellforge in Underworld houses + Hellstone + Obsidian",
       "notes": "Mine Hellstone with Nightmare/Deathbringer Pickaxe. Smelt Hellstone Bars for Molten gear."
@@ -80,7 +80,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "💎",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Cobalt_Ore.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tp_hellforge_hellstone"],
       "source": "Cavern layer (after smashing Demon/Crimson Altars)",
       "notes": "Mine with Molten Pickaxe. Craft a Cobalt/Palladium Pickaxe to mine Mythril/Orichalcum."
@@ -92,7 +92,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "⚒️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_Anvil.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tp_cobalt_palladium"],
       "source": "10 Mythril or 12 Orichalcum Bars (at Iron/Lead Anvil)",
       "notes": "Required to craft almost all Hardmode weapons, armor, wings, and Mech Boss summons."
@@ -104,7 +104,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🔥",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Forge.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tp_mythril_anvil"],
       "source": "30 Adamantite/Titanium Ore + Hellforge (at Mythril/Orichalcum Anvil)",
       "notes": "Smelts Adamantite, Titanium, and later Chlorophyte Bars."
@@ -116,7 +116,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🌿",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Ore.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tp_adamantite_forge"],
       "source": "Underground Jungle (requires Pickaxe Axe / Drax)",
       "notes": "Used for Shroomite, Spectre, and Turtle/Beetle armor and late-game bullets/weapons."
@@ -128,7 +128,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Crafting & Ores",
       "emoji": "🌌",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Ancient_Manipulator.png",
-      "tier": 9,
+      "tier": 11,
       "requires": ["tp_chlorophyte"],
       "source": "Dropped by Lunatic Cultist",
       "notes": "Crafts Endgame Lunar Fragment weapons, armor, and Luminite gear."
@@ -140,7 +140,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "🥾",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Hermes_Boots.png",
-      "tier": 1,
+      "tier": 2,
       "requires": [],
       "source": "Surface Chests, Underground Gold Chests, Ice/Desert Chests",
       "notes": "Essential sprint boots. Upgrade later with Rocket Boots at Tinkerer's Workshop."
@@ -152,7 +152,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "☁️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Cloud_in_a_Bottle.png",
-      "tier": 1,
+      "tier": 2,
       "requires": [],
       "source": "Underground Gold Chests, Ice Chests, or Pyramid Chests",
       "notes": "Double jump for dodging boss attacks and exploring caves."
@@ -164,7 +164,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "🪝",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Grappling_Hook.png",
-      "tier": 1,
+      "tier": 2,
       "requires": [],
       "source": "15 Gems (Amethyst–Diamond) at Anvil, or Hook + 3 Chains",
       "notes": "Grapple onto walls/platforms, reset fall damage, and zip around arenas."
@@ -176,7 +176,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "🪞",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Magic_Mirror.png",
-      "tier": 1,
+      "tier": 2,
       "requires": [],
       "source": "Underground Gold Chests or Ice Chests",
       "notes": "Instant recall to spawn/bed. Keep it on your hotbar or upgrade later toward Cell Phone / Shellphone."
@@ -188,7 +188,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "❤️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Life_Crystal.png",
-      "tier": 1,
+      "tier": 2,
       "requires": [],
       "source": "15 Life Crystals (Cavern & Underground)",
       "notes": "Push from 100 to 400 HP before tackling Skeletron and Wall of Flesh. Also craft a Heart Lantern for arenas."
@@ -200,7 +200,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "🛡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Gold_armor.png",
-      "tier": 1,
+      "tier": 3,
       "requires": [],
       "source": "Cavern Ores, Underground Desert (Fossil), Jungle (Jungle), or Meteorite",
       "notes": "Gold/Platinum for general defense, Fossil for Ranged, Jungle/Meteor for Magic, Obsidian/Bee later for Summoner."
@@ -212,7 +212,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "💎",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Forest_Pylon.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tp_mobility_first", "tp_magic_mirror"],
       "source": "2–3 happy NPCs in Forest, Desert, Jungle, Snow, Ocean, Cavern",
       "notes": "Unlocks instant teleportation across your world. Set up before entering Hardmode."
@@ -224,7 +224,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Prep & Exploration",
       "emoji": "🌿",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Daybloom_Planter_Box.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tp_early_armor"],
       "source": "Planter Boxes bought from the Dryad",
       "notes": "Grow Daybloom, Blinkroot, Moonglow, Waterleaf, Fireblossom, Deathweed, and Shiverthorn for Ironskin, Swiftness, Regeneration, and Obsidian Skin."
@@ -236,7 +236,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Post-Evil Boss",
       "emoji": "🔧",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Goblin_Tinkerer.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tp_mobility_first", "tp_400_hp"],
       "source": "Found bound in Caverns after defeating a Goblin Army",
       "notes": "Buy Tinkerer's Workshop + Rocket Boots. Upgrade to Spectre Boots → Lightning/Terraspark Boots and enable Reforging."
@@ -248,7 +248,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "The Underworld",
       "emoji": "🔥",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Hellstone.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tp_goblin_tinkerer", "tp_herb_farm"],
       "source": "The Underworld (Nightmare/Deathbringer Pickaxe + Obsidian Skin Potion)",
       "notes": "Craft Molten Armor, Imp Staff, Volcano, Hellwing Bow, and Molten Pickaxe."
@@ -260,7 +260,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "The Underworld",
       "emoji": "🌉",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Obsidian_Platform.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tp_hellstone"],
       "source": "~1,000+ solid blocks or platforms across the Underworld",
       "notes": "Clear houses/obstacles along the path so you can sprint smoothly while fighting Wall of Flesh."
@@ -272,7 +272,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "The Underworld",
       "emoji": "⛏️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Molten_Pickaxe.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tp_pylon_network", "tp_hellbridge"],
       "source": "Finish Hellevator & optional 3–4 tile isolation tunnels",
       "notes": "Verify your Pylon network is complete and optionally dig 3–4 tile wide tunnels around your main base and Jungle before killing Wall of Flesh."
@@ -284,7 +284,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ore Progression",
       "emoji": "🔨",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Pwnhammer.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tp_pre_wof_prep"],
       "source": "Pwnhammer on Demon/Crimson Altars (or Hardmode Fishing Crates)",
       "notes": "Spawns Hardmode ores in your world. 3–6 altars is plenty; fishing crates avoids spawning random evil blocks."
@@ -296,7 +296,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ore Progression",
       "emoji": "💠",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Cobalt_Pickaxe.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tp_break_altars"],
       "source": "Underground / Cavern Layer",
       "notes": "Craft a Cobalt or Palladium Pickaxe/Drill to mine Mythril or Orichalcum."
@@ -308,7 +308,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ore Progression",
       "emoji": "⚒️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_Anvil.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tp_ore_tier1"],
       "source": "Cavern Layer",
       "notes": "Craft the Hardmode Anvil first, then Pickaxe/Drill to mine Adamantite or Titanium."
@@ -320,7 +320,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ore Progression",
       "emoji": "🪨",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Forge.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tp_ore_tier2"],
       "source": "Deep Cavern Layer (near Underworld)",
       "notes": "Craft Hardmode Forge + Adamantite/Titanium Armor (or Frost/Forbidden armor depending on class)."
@@ -332,7 +332,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Hardmode Prep",
       "emoji": "🪽",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Angel_Wings.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tp_break_altars"],
       "source": "Farm Wyverns in Space for Souls of Flight",
       "notes": "Craft Angel, Demon, Fairy, Harpy, Frozen, or Fin Wings immediately (Leaf Wings are post-Plantera in 1.4.4+)."
@@ -344,7 +344,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Post-Mechs",
       "emoji": "✨",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Pickaxe_Axe.png",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tp_ore_tier3", "tp_get_wings"],
       "source": "Hallowed Bars + Souls of Might, Sight, and Fright",
       "notes": "Required to mine Chlorophyte in the Underground Jungle. Also upgrade boots/accessories."
@@ -356,7 +356,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Jungle Prep",
       "emoji": "💚",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Life_Fruit.png",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tp_post_mechs"],
       "source": "Underground Jungle (20 Life Fruits + Chlorophyte Ore)",
       "notes": "Boost HP from 400 to 500 and craft Chlorophyte Shotbow/Bullets, Turtle Armor, or Shroomite/Spectre prep."
@@ -368,7 +368,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Jungle Prep",
       "emoji": "🌴",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Plantera%27s_Bulb.png",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tp_post_mechs"],
       "source": "Underground Jungle (with Campfires, Heart Lanterns, Platforms)",
       "notes": "Carve out a large open rectangle before breaking a Plantera's Bulb so you can circle comfortably."
@@ -380,7 +380,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Post-Plantera",
       "emoji": "👻",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Ectoplasm.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tp_chlorophyte_500hp", "tp_plantera_arena"],
       "source": "Dungeon enemies after defeating Plantera",
       "notes": "Farm Ectoplasm for Spectre Armor and grab Master Ninja Gear, Paladin's Shield, Tactical Shotgun, and Biome Chests."
@@ -392,7 +392,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Lunar Events",
       "emoji": "🔮",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Ancient_Manipulator.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tp_post_plantera_dungeon"],
       "source": "Dropped by Lunatic Cultist at Dungeon entrance",
       "notes": "Endgame crafting station used to craft Solar, Vortex, Nebula, and Stardust weapons and armor."
@@ -404,7 +404,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Lunar Events",
       "emoji": "☄️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Pillar.png",
-      "tier": 8,
+      "tier": 10,
       "requires": ["tp_ancient_manipulator"],
       "source": "Solar, Vortex, Nebula, and Stardust Pillars",
       "notes": "Kill 100 enemies (150 in Expert/Master) per pillar to drop its shield. Craft your class's Pillar Weapons immediately."
@@ -416,7 +416,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Endgame",
       "emoji": "🌌",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Celestial_Sigil.png",
-      "tier": 8,
+      "tier": 10,
       "requires": ["tp_celestial_pillars"],
       "source": "Long Asphalt runway or Soaring Insignia / UFO / Witch's Broom",
       "notes": "Focus all three eyes evenly so they pop together, minimizing True Eye of Cthulhu overlap. Dodge the Phantasmal Deathray."
@@ -430,7 +430,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "👑",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/King_Slime.png",
-      "tier": 1,
+      "tier": 3,
       "requires": [],
       "source": "Slime Crown (20 Gel + Gold/Platinum Crown) or Slime Rain",
       "notes": "Drops Slimy Saddle (fast vertical drop/bounce) and Ninja armor. Easy early boss on a rope or platform."
@@ -454,7 +454,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "🧠",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Eater_of_Worlds.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tb_eye_of_cthulhu"],
       "source": "Break 3 Shadow Orbs (Corruption) or 3 Crimson Hearts (Crimson)",
       "notes": "Unlocks Shadow/Crimson armor, Nightmare/Deathbringer Pickaxe (for Hellstone), Goblin Army, and Meteorites."
@@ -466,7 +466,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "🐝",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Queen_Bee.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tb_evil_boss"],
       "source": "Break Larva in Underground Jungle Bee Hive (or Abeemination)",
       "notes": "Drops Bee's Knees, Beenades (melts Wall of Flesh), Honey Comb, and unlocks the Witch Doctor NPC."
@@ -478,7 +478,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "💀",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Skeletron.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tb_evil_boss"],
       "source": "Talk to Old Man at Dungeon entrance at night",
       "notes": "Build a 2–3 layer platform arena outside the Dungeon. Unlocks Dungeon loot: Cobalt Shield, Muramasa, Bone Wand, Shadow Key, Alchemy Table."
@@ -490,7 +490,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "🦌",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Deerclops.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tb_eye_of_cthulhu"],
       "source": "Deer Thing in Snow Biome (or spawns during Blizzard at midnight)",
       "notes": "Drops Chester (mobile Piggy Bank pet), Pew-matic Horn, and Bone Helm. Doesn't despawn if you die."
@@ -502,7 +502,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Progression Gate",
       "emoji": "🧱",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Wall_of_Flesh.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tb_queen_bee", "tb_skeletron"],
       "source": "Throw Guide Voodoo Doll into Underworld lava (while Guide is alive)",
       "notes": "Unlocks Hardmode! Drops Pwnhammer, Breaker Blade, Clockwork Assault Rifle, Laser Rifle, and Class Emblems."
@@ -514,7 +514,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "🪩",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Queen_Slime.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tb_wall_of_flesh"],
       "source": "Gelatin Crystal in The Hallow",
       "notes": "Drops Gelatinous Pillion (great winged mount), Blade Staff (Summoner), and Crystal Assassin armor."
@@ -526,7 +526,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mechanical Boss",
       "emoji": "🤖",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/The_Destroyer.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tb_wall_of_flesh"],
       "source": "Mechanical Worm at night",
       "notes": "High platform box + piercing weapons (Daedalus Stormbow + Holy Arrows, Tome of Infinite Wisdom, Drippler Crippler). Unlocks Megashark."
@@ -538,7 +538,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mechanical Boss",
       "emoji": "👀",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/The_Twins.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tb_wall_of_flesh"],
       "source": "Mechanical Eye at night",
       "notes": "Use a long skybridge or asphalt runway with Gravitation/Swiftness potions. Focus Spazmatism (green flame) first."
@@ -550,7 +550,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mechanical Boss",
       "emoji": "🦾",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Skeletron_Prime.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tb_wall_of_flesh"],
       "source": "Mechanical Skull at night",
       "notes": "Circle around him on your arena; destroy the Laser arm first to reduce ranged pressure."
@@ -562,7 +562,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "🌺",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Plantera.gif",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tb_destroyer", "tb_twins", "tb_skeletron_prime"],
       "source": "Break a glowing pink Plantera's Bulb in Underground Jungle",
       "notes": "Circle smoothly in your Jungle arena. Drops Temple Key, Pygmy Staff, Seedler, and unlocks Post-Plantera Dungeon."
@@ -574,7 +574,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "🗿",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Golem.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tb_plantera"],
       "source": "Lihzahrd Power Cell at Lihzahrd Altar (Jungle Temple)",
       "notes": "Usually easier than Plantera. Drops Beetle Husks (Beetle Armor), Sun Stone, Eye of the Golem, and Picksaw."
@@ -586,7 +586,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "🦈",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Duke_Fishron.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tb_plantera"],
       "source": "Fish with a Truffle Worm in the Ocean",
       "notes": "Drops Razorblade Typhoon, Tsunami, Flairon, Tempest Staff, and Fishron Wings — huge power spike before Cultist."
@@ -598,7 +598,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "🦋",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Empress_of_Light.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tb_plantera"],
       "source": "Kill Prismatic Lacewing in Hallow (7:30 PM – 12:00 AM)",
       "notes": "Drops Soaring Insignia (Expert+ infinite flight), Nightglow, Eventide, Starlight. Defeat during the day for Terraprisma!"
@@ -610,7 +610,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Main Boss",
       "emoji": "🎭",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Lunatic_Cultist.png",
-      "tier": 8,
+      "tier": 10,
       "requires": ["tb_golem"],
       "source": "Defeat Cultists at Dungeon entrance (post-Golem)",
       "notes": "Drops Ancient Manipulator and triggers the Celestial Pillars immediately upon defeat."
@@ -622,7 +622,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Final Boss",
       "emoji": "🐙",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Moon_Lord.png",
-      "tier": 9,
+      "tier": 11,
       "requires": ["tb_lunatic_cultist"],
       "source": "Spawns 1 min after 4th Celestial Pillar (or Celestial Sigil)",
       "notes": "Focus all 3 eyes evenly before hitting the Core. Use Rod of Discord or high speed to dodge the Phantasmal Deathray."
@@ -660,7 +660,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "💉",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Nurse.png",
-      "tier": 1,
+      "tier": 2,
       "requires": ["te_npc_merchant"],
       "source": "100+ Max HP + Merchant + empty house",
       "notes": "Instant full heal during boss fights."
@@ -672,7 +672,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "💣",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Demolitionist.png",
-      "tier": 1,
+      "tier": 2,
       "requires": ["te_npc_merchant"],
       "source": "Explosives in inventory + Merchant + empty house",
       "notes": "Sells Bombs & Dynamite for mining and breaking Shadow Orbs / Crimson Hearts."
@@ -684,7 +684,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🔫",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Arms_Dealer.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_npc_merchant"],
       "source": "Gun or bullets in inventory + empty house",
       "notes": "Sells Minishark, Musket Balls, and Illegal Gun Parts."
@@ -696,7 +696,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🌿",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Dryad.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_npc_guide"],
       "source": "Defeat Eye of Cthulhu, Eater of Worlds, Brain of Cthulhu, or Skeletron",
       "notes": "Sells Purification Powder, Planter Boxes, and checks world Corruption/Crimson %."
@@ -708,7 +708,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🛠️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Goblin_Tinkerer.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_goblin_army"],
       "source": "Found bound underground after Goblin Army",
       "notes": "Sells Rocket Boots, Tinkerer's Workshop, and reforges weapons/accessories."
@@ -720,7 +720,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🔧",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Mechanic.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["te_npc_goblin_tinkerer"],
       "source": "Found bound in Dungeon after Skeletron",
       "notes": "Sells Wire, Wrench, and Actuators for teleporters and boss arenas."
@@ -732,7 +732,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🧙",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Wizard.png",
-      "tier": 4,
+      "tier": 6,
       "requires": [],
       "source": "Found bound in Cavern layer (Hardmode)",
       "notes": "Sells Crystal Ball (magic buff), Spell Tome, and Ice Rod."
@@ -744,7 +744,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "⚙️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Steampunker.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["te_npc_mechanic"],
       "source": "Defeat any Mechanical Boss + empty house",
       "notes": "Sells Clentaminator, Teleporters, and Jetpack."
@@ -756,7 +756,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "NPC",
       "emoji": "🍄",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Truffle.png",
-      "tier": 7,
+      "tier": 9,
       "requires": [],
       "source": "Empty house in a Surface Glowing Mushroom biome (Hardmode)",
       "notes": "Sells Autohammer (required for Shroomite Bars) and Mushroom Spear."
@@ -768,7 +768,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Invasion",
       "emoji": "👺",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Goblin_Battle_Standard.png",
-      "tier": 1,
+      "tier": 3,
       "requires": [],
       "source": "Spawns after breaking a Shadow Orb/Crimson Heart (200+ HP) or Goblin Battle Standard",
       "notes": "Unlocks Goblin Tinkerer underground. In Hardmode, Goblin Summoners drop Shadowflame Knife & Hex Doll."
@@ -780,7 +780,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Event",
       "emoji": "🩸",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Bloody_Tear.png",
-      "tier": 1,
+      "tier": 3,
       "requires": [],
       "source": "Random night event (or Bloody Tear)",
       "notes": "Drops Shark Tooth Necklace, Money Trough (flying Piggy Bank). In Hardmode, fishing spawns Dreadnaughtilus (Sanguine Staff)."
@@ -792,7 +792,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Invasion",
       "emoji": "🏴‍☠️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Pirate_Map.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_goblin_army"],
       "source": "Spawns after breaking an Altar (200+ HP) or Pirate Map",
       "notes": "Unlocks Pirate NPC. Flying Dutchman drops Coin Gun, Discount Card, Lucky Coin, and Black Spot mount."
@@ -804,7 +804,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Event",
       "emoji": "🌑",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Tablet.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["te_steampunker"],
       "source": "Random day post-1 Mech (or Solar Tablet from Jungle Temple)",
       "notes": "Post-Plantera Mothron drops Broken Hero Sword (for Terra Blade) and The Eye of Cthulhu yoyo."
@@ -816,7 +816,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Invasion",
       "emoji": "🛸",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Martian_Probe.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["te_cyborg_wizard"],
       "source": "Let a Martian Probe scan you in Space (post-Golem)",
       "notes": "Martian Saucer drops Cosmic Car Key (UFO mount), Influx Waver, Xenopopper, Laser Machinegun, and Xeno Staff."
@@ -828,7 +828,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Wave Event",
       "emoji": "🎃",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Pumpkin_Moon_Medallion.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["te_solar_eclipse"],
       "source": "Pumpkin Moon Medallion at night (post-Plantera)",
       "notes": "Pumpking & Mourning Wood drop Witch's Broom (Expert+ mount), Dark Harvest, Horseman's Blade, and Raven Staff."
@@ -840,7 +840,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Wave Event",
       "emoji": "❄️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Naughty_Present.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["te_solar_eclipse"],
       "source": "Naughty Present at night (post-Plantera)",
       "notes": "Drops Razorpine, Blizzard Staff, Chain Gun, Snowman Cannon, and North Pole."
@@ -852,7 +852,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Wave Event",
       "emoji": "🛡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Eternia_Crystal.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["te_goblin_army"],
       "source": "Eternia Crystal + Stand (bought from Tavernkeep)",
       "notes": "Great for Defender Medals, Tavernkeep sentry armors, Tome of Infinite Wisdom (Tier 2), and Betsy's Wings / Aerial Bane (Tier 3)."
@@ -876,7 +876,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Key NPC",
       "emoji": "⚙️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Steampunker.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_witch_doctor"],
       "source": "Moves in after defeating any Mechanical Boss",
       "notes": "Sells Clentaminator + Solutions for biome spread, Teleporters, Blend-O-Matic (Asphalt), and Jet Pack."
@@ -888,7 +888,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Key NPC",
       "emoji": "🍄",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Truffle.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["te_steampunker"],
       "source": "Build a house in an above-ground Glowing Mushroom biome",
       "notes": "Sells Autohammer (craft Shroomite Bars for Ranged armor) and Mushroom Spear."
@@ -900,7 +900,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Key NPC",
       "emoji": "🧙",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Wizard.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["te_steampunker"],
       "source": "Wizard found in Caverns (Hardmode); Cyborg arrives post-Plantera",
       "notes": "Wizard sells Crystal Ball, Spell Tome, and Ice Rod; Cyborg sells Rockets and Proximity Mine Launcher."
@@ -926,7 +926,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🛡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Ankh_Shield.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tg_terraspark_boots"],
       "source": "Obsidian Shield + Ankh Charm (crafted from debuff accessories)",
       "notes": "Grants knockback immunity, fire block immunity, and immunity to almost every status debuff."
@@ -938,7 +938,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🥷",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Master_Ninja_Gear.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tg_terraspark_boots"],
       "source": "Tabi + Black Belt (Bone Lee in post-Plantera Dungeon) + Tiger Climbing Gear",
       "notes": "Gives a fast horizontal dash, wall-climb, and 10% chance to dodge attacks completely."
@@ -950,7 +950,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🕊️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Soaring_Insignia.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_master_ninja_gear"],
       "source": "Empress of Light Treasure Bag (Expert/Master)",
       "notes": "Grants infinite wing/rocket flight and boosts acceleration — top-tier for Moon Lord."
@@ -962,7 +962,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🪄",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Rod_of_Discord.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_master_ninja_gear"],
       "source": "Rare drop from Chaos Elementals in Underground Hallow",
       "notes": "Instant teleport to cursor. Lifesaver for dodging Moon Lord's Phantasmal Deathray."
@@ -998,7 +998,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "🌿",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Blade_of_Grass.png",
-      "tier": 1,
+      "tier": 3,
       "requires": [],
       "source": "15 Jungle Spores + 12 Stingers + 3 Vines (Iron/Lead Anvil)",
       "notes": "Strong early-boss sword for Eye of Cthulhu & Eater of Worlds/Brain of Cthulhu. Needed for Night's Edge."
@@ -1010,7 +1010,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🔫",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Boomstick.png",
-      "tier": 2,
+      "tier": 4,
       "requires": [],
       "source": "Ivy Chests (Jungle) / Arms Dealer (35 Gold)",
       "notes": "Reliable Pre-Hardmode guns for Queen Bee, Skeletron, and Wall of Flesh."
@@ -1022,7 +1022,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Magic",
       "emoji": "🔮",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Space_Gun.png",
-      "tier": 2,
+      "tier": 4,
       "requires": [],
       "source": "Meteorite Bars / Demons in Underworld",
       "notes": "Space Gun costs 0 mana with Meteor Armor; Demon Scythe shreds Skeletron and Wall of Flesh."
@@ -1034,7 +1034,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Summoner",
       "emoji": "🔥",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Imp_Staff.png",
-      "tier": 3,
+      "tier": 5,
       "requires": [],
       "source": "Jungle (Snapthorn) + 17 Hellstone Bars (Imp Staff)",
       "notes": "Best Pre-Hardmode whip + minion combo for Skeletron and Wall of Flesh."
@@ -1046,7 +1046,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🏹",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Daedalus_Stormbow.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tg_ranged_boomstick"],
       "source": "Hallowed Mimic / Shotgun + Dark Shards + Souls of Night",
       "notes": "Daedalus Stormbow + Holy Arrows melts The Destroyer; Onyx Blaster excels vs Twins & Skeletron Prime."
@@ -1058,7 +1058,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Magic",
       "emoji": "☄️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Sky_Fracture.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tg_magic_space_gun"],
       "source": "Magic Missile + Light Shards / Meteorite + Pixie Dust + Souls of Light",
       "notes": "Top early-Hardmode magic weapons for all three Mechanical Bosses."
@@ -1070,7 +1070,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Summoner",
       "emoji": "🦇",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Sanguine_Staff.png",
-      "tier": 4,
+      "tier": 6,
       "requires": ["tg_summon_snapthorn_imp"],
       "source": "Dreadnautilus (Blood Moon) / Spider Fangs",
       "notes": "Sanguine Staff bats have perfect tracking for Mech Bosses, Queen Slime, and Plantera."
@@ -1082,7 +1082,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🦈",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Megashark.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tg_ranged_daedalus_onyx"],
       "source": "Minishark + Illegal Gun Parts + Shark Fins + Souls of Might / Chlorophyte Bars",
       "notes": "With Crystal or Chlorophyte Bullets, melts Plantera and Golem."
@@ -1094,7 +1094,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🌊",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Razorblade_Typhoon.png",
-      "tier": 8,
+      "tier": 10,
       "requires": ["tg_ranged_megashark"],
       "source": "Dropped by Duke Fishron",
       "notes": "Top-tier weapons for Empress of Light, Lunatic Cultist, and Lunar Pillars."
@@ -1106,7 +1106,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Magic",
       "emoji": "🌈",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Last_Prism.png",
-      "tier": 10,
+      "tier": 12,
       "requires": ["tg_fishron_weapons"],
       "source": "Moon Lord (Last Prism, S.D.M.G.) / Daytime Empress of Light (Terraprisma)",
       "notes": "Best-in-slot endgame weapons for Magic, Ranged, and Summoner."
@@ -1118,7 +1118,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🛡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Molten_armor.png",
-      "tier": 3,
+      "tier": 5,
       "requires": [],
       "source": "Hellstone (Melee) / Bones+Cobweb (Ranged) / Jungle (Magic) / Obsidian+Silk (Summoner)",
       "notes": "Best Pre-Hardmode class armors for Wall of Flesh and entering Hardmode."
@@ -1130,7 +1130,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🛡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_armor.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tg_armor_prehm_boss"],
       "source": "Adamantite or Titanium Bars (at Mythril/Orichalcum Anvil)",
       "notes": "Top Hardmode ore armor for defeating the Mechanical Bosses."
@@ -1142,7 +1142,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "✨",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_armor.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tg_armor_adamantite_titanium"],
       "source": "Hallowed Bars from Mechanical Bosses (at Mythril/Orichalcum Anvil)",
       "notes": "Holy Protection set bonus grants a free dodge every 30s. Great through Plantera."
@@ -1154,7 +1154,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🐢",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Shroomite_armor.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tg_armor_hallowed"],
       "source": "Chlorophyte + Turtle Shells / Glowing Mushrooms / Ectoplasm / Spooky Wood",
       "notes": "Post-Plantera class armors for Golem, Duke Fishron, and Empress of Light."
@@ -1166,7 +1166,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "🪲",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_armor.png",
-      "tier": 8,
+      "tier": 10,
       "requires": ["tg_armor_post_plantera"],
       "source": "Turtle Armor + Beetle Husks from Golem (at Mythril/Orichalcum Anvil)",
       "notes": "Highest pre-Moon Lord defense (Shell) or massive melee speed/damage (Scale Mail)."
@@ -1178,7 +1178,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "🌌",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_armor.png",
-      "tier": 10,
+      "tier": 12,
       "requires": ["tg_armor_beetle"],
       "source": "Lunar Fragments + Luminite Bars (at Ancient Manipulator)",
       "notes": "Best-in-slot endgame armor for each class."
@@ -1190,7 +1190,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "🗡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Night%27s_Edge.png",
-      "tier": 3,
+      "tier": 5,
       "requires": [],
       "source": "Light's Bane/Blood Butcherer + Muramasa + Blade of Grass + Volcano (Demon/Crimson Altar)",
       "notes": "Best Pre-Hardmode sword. Upgraded later into True Night's Edge."
@@ -1202,7 +1202,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "⚔️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Excalibur.png",
-      "tier": 5,
+      "tier": 7,
       "requires": ["tg_melee_early_hm"],
       "source": "12 Hallowed Bars (at Mythril/Orichalcum Anvil)",
       "notes": "Strong post-Mech sword. Upgraded later into True Excalibur."
@@ -1214,7 +1214,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "🟣",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/True_Night%27s_Edge.png",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tg_melee_nights_edge"],
       "source": "Night's Edge + 20 Soul of Fright + 20 Soul of Might + 20 Soul of Sight (Mythril/Orichalcum Anvil)",
       "notes": "Fires spinning projectile waves. Combined with True Excalibur for Terra Blade."
@@ -1226,7 +1226,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "✨",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/True_Excalibur.png",
-      "tier": 6,
+      "tier": 8,
       "requires": ["tg_melee_excalibur"],
       "source": "Excalibur + 24 Chlorophyte Bars (at Mythril/Orichalcum Anvil)",
       "notes": "Massive golden slash arc. Combined with True Night's Edge for Terra Blade."
@@ -1238,7 +1238,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "⚔️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Terra_Blade.png",
-      "tier": 7,
+      "tier": 9,
       "requires": ["tg_melee_true_nights_edge", "tg_melee_true_excalibur"],
       "source": "True Excalibur + True Night's Edge + Broken Hero Sword / Martian Saucer",
       "notes": "Melts Golem, events, and Lunatic Cultist. Key ingredient for the Zenith."
@@ -1250,7 +1250,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "🌌",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Zenith.png",
-      "tier": 10,
+      "tier": 12,
       "requires": ["tg_melee_terra_blade"],
       "source": "Terra Blade + Meowmere + Star Wrath + Influx Waver + Horseman's Blade + Seedler + Starfury + Bee Keeper + Enchanted Sword + Copper Shortsword (Mythril/Orichalcum Anvil)",
       "notes": "Ultimate endgame weapon in Terraria."
@@ -1262,7 +1262,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Melee",
       "emoji": "☀️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Eruption.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_melee_terra_blade"],
       "source": "Solar Fragments at Ancient Manipulator",
       "notes": "Solar Eruption hits through walls; Daybreak melts Moon Lord's eyes and core with stacking debuffs."
@@ -1286,7 +1286,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🔫",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Megashark.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tg_ranged_early_hm"],
       "source": "Destroyer Souls / Chlorophyte Bars / Duke Fishron",
       "notes": "Use Crystal or Ichor Bullets with Megashark, and Holy/Ichor Arrows with Shotbow or Tsunami."
@@ -1298,7 +1298,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Ranged",
       "emoji": "🎯",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Vortex_Beater.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_ranged_megashark"],
       "source": "Vortex Fragments at Ancient Manipulator",
       "notes": "Pair Vortex Beater with Chlorophyte Bullets for effortless tracking against Moon Lord."
@@ -1322,7 +1322,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Magic",
       "emoji": "❄️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Razorblade_Typhoon.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tg_magic_early_hm"],
       "source": "Ectoplasm + Chlorophyte / Duke Fishron / Frost Moon",
       "notes": "Swap between Spectre Hood (lifesteal healing) and Mask (high DPS) during boss fights."
@@ -1334,7 +1334,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Magic",
       "emoji": "🟣",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Nebula_Blaze.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_magic_spectre"],
       "source": "Nebula Fragments at Ancient Manipulator",
       "notes": "Nebula Blaze homes in reliably on Moon Lord's moving eyes and core."
@@ -1358,7 +1358,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Summoner",
       "emoji": "🗡️",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Terraprisma.png",
-      "tier": 2,
+      "tier": 4,
       "requires": ["tg_summon_early_hm"],
       "source": "Defeat Empress of Light 100% during daytime (4:30 AM – 7:30 PM)",
       "notes": "Best summon weapon in the game. Use Hallowed Armor + Master Ninja Gear + Brain of Confusion to dodge 1-hit KOs."
@@ -1370,7 +1370,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Summoner",
       "emoji": "🐉",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Dragon_Staff.png",
-      "tier": 3,
+      "tier": 5,
       "requires": ["tg_summon_terraprisma"],
       "source": "Stardust Fragments at Ancient Manipulator",
       "notes": "Pair with Kaleidoscope whip and Spooky/Stardust Armor for massive Moon Lord DPS."
