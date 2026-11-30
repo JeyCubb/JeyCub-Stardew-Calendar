@@ -430,7 +430,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Optional Boss",
       "emoji": "👑",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/King_Slime.png",
-      "tier": 3,
+      "tier": 4,
       "requires": [],
       "source": "Slime Crown (20 Gel + Gold/Platinum Crown) or Slime Rain",
       "notes": "Drops Slimy Saddle (fast vertical drop/bounce) and Ninja armor. Easy early boss on a rope or platform."
@@ -768,7 +768,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Invasion",
       "emoji": "👺",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Goblin_Battle_Standard.png",
-      "tier": 3,
+      "tier": 4,
       "requires": [],
       "source": "Spawns after breaking a Shadow Orb/Crimson Heart (200+ HP) or Goblin Battle Standard",
       "notes": "Unlocks Goblin Tinkerer underground. In Hardmode, Goblin Summoners drop Shadowflame Knife & Hex Doll."
@@ -780,7 +780,7 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Event",
       "emoji": "🩸",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Bloody_Tear.png",
-      "tier": 3,
+      "tier": 4,
       "requires": [],
       "source": "Random night event (or Bloody Tear)",
       "notes": "Drops Shark Tooth Necklace, Money Trough (flying Piggy Bank). In Hardmode, fishing spawns Dreadnaughtilus (Sanguine Staff)."
