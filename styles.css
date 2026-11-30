@@ -267,6 +267,36 @@ body.game-terraria .tracker-search-input {
   box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75), 0 0 14px rgba(250, 204, 21, 0.35);
 }
 
+.tree-node.type-weapon {
+  border-bottom: 3px solid #f87171;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(248, 113, 113, 0.18) 100%);
+}
+
+.tree-node.type-armor {
+  border-bottom: 3px solid #38bdf8;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(56, 189, 248, 0.18) 100%);
+}
+
+.tree-node.type-tool {
+  border-bottom: 3px solid #fb923c;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(251, 146, 60, 0.18) 100%);
+}
+
+.tree-node.type-boss {
+  border-bottom: 3px solid #c084fc;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(192, 132, 252, 0.18) 100%);
+}
+
+.tree-node.type-npc {
+  border-bottom: 3px solid #2dd4bf;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(45, 212, 191, 0.18) 100%);
+}
+
+.tree-node.type-utility {
+  border-bottom: 3px solid #4ade80;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 65%, rgba(74, 222, 128, 0.18) 100%);
+}
+
 .tree-tiers-container {
   position: relative;
   z-index: 1;

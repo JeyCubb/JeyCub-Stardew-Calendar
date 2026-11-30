@@ -99,6 +99,16 @@
     return '#4ade80';
   }
 
+  function getNodeTypeClass(item) {
+    if (item.id && item.id.startsWith('tg_armor_')) return 'type-armor';
+    const c = (item.category || '').toLowerCase();
+    if (['melee', 'ranged', 'magic', 'summoner'].includes(c)) return 'type-weapon';
+    if (c === 'crafting & ores') return 'type-tool';
+    if (c === 'boss') return 'type-boss';
+    if (c === 'npc' || c === 'event') return 'type-npc';
+    return 'type-utility';
+  }
+
   function matchesFilterAndSearch(item) {
     if (currentSearch) {
       const haystack = [item.name, item.stage, item.category, item.source, item.notes]
@@ -363,7 +373,7 @@
           : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
 
         const node = document.createElement('div');
-        node.className = `tree-node ${statusClass}`;
+        node.className = `tree-node ${statusClass} ${getNodeTypeClass(item)}`;
         node.dataset.id = item.id;
         node.dataset.sheet = item._sheet;
         node.setAttribute('aria-label', item.name);
