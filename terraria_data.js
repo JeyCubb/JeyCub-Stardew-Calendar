@@ -914,8 +914,8 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "⚡",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Terraspark_Boots.png",
-      "tier": 1,
-      "requires": [],
+      "tier": 4,
+      "requires": ["tp_tinkerer_workshop"],
       "source": "Lightning Boots + Frostspark Boots + Lava Waders",
       "notes": "Best pre-Hardmode/Hardmode boots: fast sprint, rocket flight, ice skating, and lava immunity."
     },
@@ -974,8 +974,8 @@ const TERRARIA_TRACKER_DATA = {
       "category": "Mobility & Utility",
       "emoji": "📱",
       "img": "https://wsrv.nl/?url=https://terraria.wiki.gg/wiki/Special:FilePath/Shellphone.png",
-      "tier": 1,
-      "requires": [],
+      "tier": 5,
+      "requires": ["tp_tinkerer_workshop"],
       "source": "PDA + Magic Mirror (+ Demon Conch & Magic Conch for Shellphone)",
       "notes": "Displays all info stats and teleports to Spawn, Bed, Ocean, or Underworld."
     },
