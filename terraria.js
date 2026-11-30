@@ -55,17 +55,6 @@
     return !!(allStates[sheetKey] && allStates[sheetKey][itemId]);
   }
 
-  function updateProgressBar() {
-    const list = getCombinedList();
-    const allStates = getAllStates();
-    const total = list.length;
-    const completed = list.filter(item => isItemDone(allStates, item._sheet, item.id)).length;
-    const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-
-    const countEl = document.getElementById('tracker-progress-count');
-    if (countEl) countEl.innerText = `${completed} / ${total} (${percent}%)`;
-  }
-
   function renderSubfilters() {
     const container = document.getElementById('tracker-subfilters');
     if (!container) return;
@@ -323,7 +312,6 @@
           const newDone = !isDone;
           lastInteractedId = item.id;
           setItemState(item._sheet, item.id, newDone);
-          updateProgressBar();
           renderTree();
         };
         node.onmouseenter = () => {
@@ -365,7 +353,6 @@
     hideTooltip();
     renderSubfilters();
     renderTree();
-    updateProgressBar();
   }
 
   if (searchInput) {
