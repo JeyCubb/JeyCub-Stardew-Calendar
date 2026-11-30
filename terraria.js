@@ -134,7 +134,6 @@
     tooltipEl.innerHTML = `
       <div class="tree-tooltip-header">
         <div>
-          <div class="tree-node-stage" style="color: ${stageColor};">${item.stage || ''}${item.category ? ` • ${item.category}` : ''}</div>
           <div class="tree-tooltip-title">${item.name}</div>
         </div>
         ${statusHtml}
