@@ -9,13 +9,13 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=10.14">
+  <link rel="stylesheet" href="styles.css?v=10.15">
   <link rel="icon" type="image/png" href="favicon.png">
   <!-- Firebase Core & Database SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 </head>
-<body class="view-calendar">
+<body class="view-calendar has-jeycub-ribbon">
   <!-- Header -->
   <header>
     <div class="header-main-row">
@@ -24,12 +24,7 @@
         <span class="app-logo-text">Stardew Valley Tracker</span>
       </a>
 
-      <!-- Mode Switcher (Calendar vs Perfection Tracker) -->
-      <div class="view-mode-selector">
-        <button id="btn-view-calendar" class="view-tab-btn active">📅 Calendar</button>
-        <button id="btn-view-tracker" class="view-tab-btn">⭐ Tracker</button>
-
-      </div>
+      <!-- Mode Switcher (Moved to Unified Bottom Ribbon) -->
     </div>
     
     <!-- Controls container for Calendar view -->
@@ -272,8 +267,38 @@
     </div>
   </div>
 
-<script src="perfection_data.js?v=10.14"></script>
-  <script src="app.js?v=10.14"></script>
+  <!-- Unified JeyCub Suite Bottom Ribbon Dock -->
+  <div class="jeycub-bottom-panel">
+    <div class="jeycub-app-header">
+      <div class="brand-nav-wrapper">
+        <button type="button" class="brand-nav-btn brand-nav-trigger" id="brand-nav-trigger" aria-haspopup="true" aria-expanded="false" title="Stardew Valley Tracker (Tap to switch game · Hold for JeyCub Finance)" aria-label="Switch website">
+          <span class="brand-emoji">🌾</span>
+        </button>
+        <div class="brand-nav-popup" id="brand-nav-popup" role="menu" aria-label="Switch Website" aria-hidden="true">
+          <a href="terraria.html" target="_self" class="brand-nav-btn" id="btn-header-terraria" title="Terraria Tracker" aria-label="Open Terraria Tracker">
+            <span class="brand-emoji">🌳</span>
+          </a>
+          <a href="https://jeycubb.github.io/JeyCub/" target="_self" class="brand-nav-btn" id="btn-header-finance" title="JeyCub Finance" aria-label="Open JeyCub Finance">
+            <span class="brand-emoji">💵</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="jeycub-dock-center">
+        <div class="view-mode-selector">
+          <button id="btn-view-calendar" class="view-tab-btn active">📅 Calendar</button>
+          <button id="btn-view-tracker" class="view-tab-btn">⭐ Tracker</button>
+        </div>
+      </div>
+
+      <div class="jeycub-dock-right">
+        <a href="terraria.html" class="jeycub-dock-pill-link" title="Switch to Terraria Tracker">🌳 Terraria</a>
+      </div>
+    </div>
+  </div>
+
+<script src="perfection_data.js?v=10.15"></script>
+  <script src="app.js?v=10.15"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {

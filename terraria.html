@@ -9,10 +9,10 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=10.46">
+  <link rel="stylesheet" href="styles.css?v=10.47">
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
-<body class="view-tracker game-terraria">
+<body class="view-tracker game-terraria has-jeycub-ribbon">
   <!-- Header -->
   <header>
     <div class="header-main-row" style="justify-content: space-between; align-items: center;">
@@ -30,7 +30,34 @@
     <div id="tracker-items-grid" class="tracker-grid"></div>
   </main>
 
-  <script src="terraria_data.js?v=10.46"></script>
-  <script src="terraria.js?v=10.46"></script>
+  <!-- Unified JeyCub Suite Bottom Ribbon Dock -->
+  <div class="jeycub-bottom-panel">
+    <div class="jeycub-app-header">
+      <div class="brand-nav-wrapper">
+        <button type="button" class="brand-nav-btn brand-nav-trigger" id="brand-nav-trigger" aria-haspopup="true" aria-expanded="false" title="Terraria Tracker (Tap to switch game · Hold for JeyCub Finance)" aria-label="Switch website">
+          <span class="brand-emoji">🌳</span>
+        </button>
+        <div class="brand-nav-popup" id="brand-nav-popup" role="menu" aria-label="Switch Website" aria-hidden="true">
+          <a href="index.html" target="_self" class="brand-nav-btn" id="btn-header-stardew" title="Stardew Valley Tracker" aria-label="Open Stardew Valley Tracker">
+            <span class="brand-emoji">🌾</span>
+          </a>
+          <a href="https://jeycubb.github.io/JeyCub/" target="_self" class="brand-nav-btn" id="btn-header-finance" title="JeyCub Finance" aria-label="Open JeyCub Finance">
+            <span class="brand-emoji">💵</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="jeycub-dock-center">
+        <span class="jeycub-dock-title">🌳 Terraria Tracker</span>
+      </div>
+
+      <div class="jeycub-dock-right">
+        <a href="index.html" class="jeycub-dock-pill-link" title="Switch to Stardew Valley Tracker">🌾 Stardew</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="terraria_data.js?v=10.47"></script>
+  <script src="terraria.js?v=10.47"></script>
 </body>
 </html>

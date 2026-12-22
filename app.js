@@ -3384,4 +3384,110 @@ function hcSparkleBurst(anchorEl) {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
   else setup();
+
+  // Unified Bottom-Left Brand Nav Popup (Tap: switch game | Hold 450ms: reveal JeyCub Finance)
+  const initBrandNav = () => {
+    const trigger = document.getElementById('brand-nav-trigger');
+    const popup = document.getElementById('brand-nav-popup');
+    if (!trigger || !popup) return;
+
+    let backdrop = document.getElementById('brand-nav-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'brand-nav-backdrop';
+      backdrop.className = 'brand-nav-backdrop';
+      document.body.appendChild(backdrop);
+    }
+    if (popup.parentElement !== document.body) {
+      document.body.appendChild(popup);
+    }
+
+    const HOLD_DELAY_MS = 450;
+    let holdTimer = null;
+    let longPressTriggered = false;
+    let isPressed = false;
+    let suppressNextClick = false;
+    let startX = 0;
+    let startY = 0;
+
+    const clearHold = () => {
+      if (holdTimer !== null) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    };
+    const resetPress = () => {
+      clearHold();
+      isPressed = false;
+    };
+    const togglePopup = (open, showFinance = false) => {
+      const willOpen = open !== undefined ? open : !popup.classList.contains('is-open');
+      popup.classList.toggle('show-finance', willOpen && !!showFinance);
+      popup.classList.toggle('is-open', willOpen);
+      backdrop.classList.toggle('is-open', willOpen);
+      popup.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    };
+
+    backdrop.addEventListener('click', () => togglePopup(false));
+    trigger.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    trigger.addEventListener('selectstart', (e) => e.preventDefault());
+    trigger.addEventListener('dragstart', (e) => e.preventDefault());
+    trigger.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    trigger.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault();
+      clearHold();
+      isPressed = true;
+      longPressTriggered = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        isPressed = false;
+        longPressTriggered = true;
+        togglePopup(true, true);
+        if (navigator.vibrate) { try { navigator.vibrate(15); } catch (_) {} }
+      }, HOLD_DELAY_MS);
+    });
+
+    trigger.addEventListener('pointermove', (e) => {
+      if (!isPressed || holdTimer === null) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) resetPress();
+    });
+
+    trigger.addEventListener('pointerup', (e) => {
+      if (!isPressed) return;
+      const wasHold = longPressTriggered;
+      resetPress();
+      if (!wasHold && e.pointerType !== 'mouse') {
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 400);
+        togglePopup(undefined, false);
+      }
+    });
+
+    trigger.addEventListener('pointercancel', resetPress);
+    trigger.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') resetPress(); });
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (longPressTriggered || suppressNextClick) {
+        longPressTriggered = false;
+        suppressNextClick = false;
+        return;
+      }
+      togglePopup(undefined, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popup.classList.contains('is-open')) {
+        togglePopup(false);
+        trigger.focus();
+      }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBrandNav);
+  else initBrandNav();
 })();
