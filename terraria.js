@@ -417,6 +417,13 @@
   }
 
   document.addEventListener('click', (e) => {
+    const subBtn = e.target.closest('.subfilter-btn');
+    if (subBtn && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      subBtn.classList.remove('hc-squash');
+      void subBtn.offsetWidth;
+      subBtn.classList.add('hc-squash');
+      setTimeout(() => subBtn.classList.remove('hc-squash'), 320);
+    }
     if (!e.target.closest('.tree-node')) {
       lastInteractedId = null;
       hideTooltip();

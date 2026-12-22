@@ -2437,7 +2437,7 @@ function updateTrackerProgressBar() {
 
   const countEl = document.getElementById('tracker-progress-count');
   const barEl = document.getElementById('tracker-progress-bar');
-  if (countEl) countEl.innerText = `${completed} / ${total} (${percent}%)`;
+  if (countEl) hcSetOdometer(countEl, `${completed} / ${total} (${percent}%)`);
   if (barEl) barEl.style.width = `${percent}%`;
 }
 
@@ -2538,33 +2538,17 @@ function renderTrackerGridOnly() {
   const state = getTrackerState(activeTrackerSheet);
 
   const filtered = dataList.filter(item => {
-    // 1. Search Query Filter
+    // 1. Forgiving Search Query Filter
     if (currentTrackerSearch) {
-      const q = currentTrackerSearch.toLowerCase().trim();
-      const matchName = item.name && item.name.toLowerCase().includes(q);
-      const matchSource = item.source && item.source.toLowerCase().includes(q);
-      const matchHome = item.home && item.home.toLowerCase().includes(q);
-      const matchNotes = item.notes && item.notes.toLowerCase().includes(q);
-      const matchCategory = item.category && item.category.toLowerCase().includes(q);
-      const matchDetails = item.details && item.details.toLowerCase().includes(q);
-      const matchLoved = item.loved && item.loved.toLowerCase().includes(q);
-      const matchLiked = item.liked && item.liked.toLowerCase().includes(q);
-      const matchSchedule = item.schedule && item.schedule.toLowerCase().includes(q);
-      const matchBirthday = item.birthday && item.birthday.toLowerCase().includes(q);
-      const matchIngredients = item.ingredients && item.ingredients.toLowerCase().includes(q);
-      const matchBuffs = item.buffs && item.buffs.toLowerCase().includes(q);
-      const matchDesc = item.desc && item.desc.toLowerCase().includes(q);
-      const matchLocation = item.location && item.location.toLowerCase().includes(q);
-      const matchZone = item.zone && item.zone.toLowerCase().includes(q);
-      const matchType = item.type && item.type.toLowerCase().includes(q);
-      const matchBobber = item.bobber && item.bobber.toLowerCase().includes(q);
-      const matchBait = item.bait && item.bait.toLowerCase().includes(q);
-      const matchTackle = item.tackle && item.tackle.toLowerCase().includes(q);
-      const matchSchedTable = item.scheduleTable && item.scheduleTable.some(s => (s.time && s.time.toLowerCase().includes(q)) || (s.loc && s.loc.toLowerCase().includes(q)));
-      const matchAltTable = item.altTable && item.altTable.some(s => (s.cond && s.cond.toLowerCase().includes(q)) || (s.loc && s.loc.toLowerCase().includes(q)));
-      const matchRain = item.rain && item.rain.toLowerCase().includes(q);
-      const matchVariations = item.variations && item.variations.toLowerCase().includes(q);
-      if (!matchName && !matchSource && !matchHome && !matchNotes && !matchCategory && !matchDetails && !matchLoved && !matchLiked && !matchSchedule && !matchBirthday && !matchIngredients && !matchBuffs && !matchDesc && !matchLocation && !matchZone && !matchType && !matchBobber && !matchBait && !matchTackle && !matchSchedTable && !matchAltTable && !matchRain && !matchVariations) {
+      const hayParts = [
+        item.name, item.source, item.home, item.notes, item.category, item.details,
+        item.loved, item.liked, item.schedule, item.birthday, item.ingredients,
+        item.buffs, item.desc, item.location, item.zone, item.type, item.bobber,
+        item.bait, item.tackle, item.rain, item.variations,
+        ...(item.scheduleTable || []).map(s => `${s.time || ''} ${s.loc || ''}`),
+        ...(item.altTable || []).map(s => `${s.cond || ''} ${s.loc || ''}`)
+      ].filter(Boolean).join(' ');
+      if (!hcForgivingMatch(hayParts, currentTrackerSearch)) {
         return false;
       }
     }
@@ -3184,3 +3168,220 @@ if (machineSelectEl && machineLocEl) {
     }
   });
 }
+
+// ==========================================================================
+// HIGH-CRAFT MICRO-INTERACTIONS & UX CLARITY ENGINE (JeyCub Unified Rules)
+// ==========================================================================
+function hcReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function hcSetOdometer(el, nextVal) {
+  if (!el) return;
+  const str = String(nextVal);
+  if (el.dataset.odoVal === str) return;
+  const hadPrior = el.dataset.odoVal !== undefined;
+  el.dataset.odoVal = str;
+  el.setAttribute('aria-label', str);
+
+  if (hcReducedMotion() || !hadPrior || !/\d/.test(str)) {
+    el.textContent = str;
+    return;
+  }
+
+  const chars = [...str];
+  const existingWrap = el.querySelector(':scope > .hc-odo');
+  const existingNodes = existingWrap ? [...existingWrap.children] : [];
+  const canReuse = existingWrap && existingNodes.length === chars.length &&
+    chars.every((ch, i) => (/\d/.test(ch)) === existingNodes[i].classList.contains('hc-odo-col'));
+
+  if (canReuse) {
+    chars.forEach((ch, i) => {
+      if (/\d/.test(ch)) {
+        const strip = existingNodes[i].firstElementChild;
+        if (strip) strip.style.transform = `translate3d(0, -${Number(ch) * 10}%, 0)`;
+      } else {
+        existingNodes[i].textContent = ch;
+      }
+    });
+    return;
+  }
+
+  const wrap = document.createElement('span');
+  wrap.className = 'hc-odo';
+  wrap.setAttribute('aria-hidden', 'true');
+  const strips = [];
+  chars.forEach((ch) => {
+    if (/\d/.test(ch)) {
+      const col = document.createElement('span');
+      col.className = 'hc-odo-col';
+      const strip = document.createElement('span');
+      strip.className = 'hc-odo-strip';
+      strip.innerHTML = '<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>';
+      const d = Number(ch);
+      strip.style.transform = `translate3d(0, -${((d + 9) % 10) * 10}%, 0)`;
+      col.appendChild(strip);
+      wrap.appendChild(col);
+      strips.push({ strip, d });
+    } else {
+      const st = document.createElement('span');
+      st.className = 'hc-odo-static';
+      st.textContent = ch;
+      wrap.appendChild(st);
+    }
+  });
+  el.innerHTML = '';
+  el.appendChild(wrap);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      strips.forEach(({ strip, d }) => {
+        strip.style.transform = `translate3d(0, -${d * 10}%, 0)`;
+      });
+    });
+  });
+}
+
+function hcForgivingMatch(hayRaw, queryRaw) {
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const q = norm(queryRaw);
+  if (!q) return true;
+  const h = norm(hayRaw);
+  if (h.includes(q)) return true;
+  const words = h.split(' ');
+  return q.split(' ').every((tok) => {
+    if (h.includes(tok)) return true;
+    if (tok.length < 4) return false;
+    return words.some((w) => {
+      if (w.startsWith(tok.slice(0, -1))) return true;
+      if (Math.abs(w.length - tok.length) > 1) return false;
+      let i = 0, j = 0, edits = 0;
+      while (i < tok.length && j < w.length) {
+        if (tok[i] === w[j]) { i++; j++; }
+        else {
+          if (++edits > 1) return false;
+          if (tok.length > w.length) i++;
+          else if (w.length > tok.length) j++;
+          else { i++; j++; }
+        }
+      }
+      if (i < tok.length || j < w.length) edits++;
+      return edits <= 1;
+    });
+  });
+}
+
+function hcTriggerSquash(el) {
+  if (!el || hcReducedMotion()) return;
+  el.classList.remove('hc-squash');
+  void el.offsetWidth;
+  el.classList.add('hc-squash');
+  setTimeout(() => el.classList.remove('hc-squash'), 320);
+}
+
+function hcSparkleBurst(anchorEl) {
+  if (!anchorEl || hcReducedMotion()) return;
+  const r = anchorEl.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  const colors = ['#fbbf24', '#34d399', '#f97316', '#38bdf8', '#f472b6'];
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('span');
+    p.className = 'hc-burst-particle';
+    const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+    const dist = 20 + Math.random() * 18;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--by', `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 550);
+  }
+}
+
+(function initGamesHighCraft() {
+  const setup = () => {
+    // 1. Wrap search input with inline clear button
+    const searchInput = document.getElementById('tracker-search-input');
+    if (searchInput && !searchInput.parentElement.classList.contains('hc-search-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'hc-search-wrap';
+      searchInput.parentNode.insertBefore(wrap, searchInput);
+      wrap.appendChild(searchInput);
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'hc-search-clear-btn';
+      clearBtn.title = 'Clear search';
+      clearBtn.setAttribute('aria-label', 'Clear search');
+      clearBtn.textContent = '×';
+      wrap.appendChild(clearBtn);
+
+      const syncClear = () => clearBtn.classList.toggle('is-visible', searchInput.value.trim().length > 0);
+      searchInput.addEventListener('input', syncClear);
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncClear();
+        searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        searchInput.focus();
+      });
+    }
+
+    // 2. Explain Year 1 boundary on #year-down
+    const yearDown = document.getElementById('year-down');
+    const yearUp = document.getElementById('year-up');
+    const syncYearBoundary = () => {
+      if (!yearDown) return;
+      const atMin = (typeof currentYear !== 'undefined' ? currentYear : 1) <= 1;
+      yearDown.classList.toggle('is-edge-boundary', atMin);
+      yearDown.title = atMin ? 'Already at Year 1' : 'Previous Year';
+    };
+    syncYearBoundary();
+    if (yearDown) {
+      yearDown.addEventListener('click', () => {
+        if ((typeof currentYear !== 'undefined' ? currentYear : 1) <= 1) {
+          yearDown.classList.remove('hc-rubber-nudge');
+          void yearDown.offsetWidth;
+          yearDown.classList.add('hc-rubber-nudge');
+        }
+        setTimeout(syncYearBoundary, 0);
+      });
+    }
+    if (yearUp) yearUp.addEventListener('click', () => setTimeout(syncYearBoundary, 0));
+
+    // 3. Toggle squash & celebratory burst on completing tracker items
+    document.addEventListener('click', (e) => {
+      const pill = e.target.closest('.view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn');
+      if (pill) hcTriggerSquash(pill);
+
+      const card = e.target.closest('.tracker-card');
+      if (card) {
+        setTimeout(() => {
+          if (card.classList.contains('completed') || card.classList.contains('is-done')) {
+            hcSparkleBurst(card);
+          }
+        }, 20);
+      }
+    });
+
+    // 4. Magnetic desktop hover (fine pointer only)
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !hcReducedMotion()) {
+      document.querySelectorAll('.view-tab-btn, .app-logo, #btn-toggle-labels').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = btn.getBoundingClientRect();
+          const dx = Math.max(-3.5, Math.min(3.5, ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 3));
+          const dy = Math.max(-3, Math.min(3, ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 2.5));
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();
