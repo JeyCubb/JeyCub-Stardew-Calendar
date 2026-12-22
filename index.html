@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=10.15">
+  <link rel="stylesheet" href="styles.css?v=10.16">
   <link rel="icon" type="image/png" href="favicon.png">
   <!-- Firebase Core & Database SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -25,32 +25,6 @@
       </a>
 
       <!-- Mode Switcher (Moved to Unified Bottom Ribbon) -->
-    </div>
-    
-    <!-- Controls container for Calendar view -->
-    <div id="calendar-header-controls" class="calendar-header-controls">
-      <div class="calendar-controls-left">
-        <!-- Toggle Labels Button -->
-        <button id="btn-toggle-labels" class="season-btn label-toggle-btn">
-          <span id="label-toggle-icon">👁️</span> <span id="label-toggle-text">Labels</span>
-        </button>
-
-        <!-- Year Selection -->
-        <div class="year-selector">
-          <span class="year-label">Year</span>
-          <button id="year-down" class="season-btn year-btn">-</button>
-          <span id="year-display" class="year-display">1</span>
-          <button id="year-up" class="season-btn year-btn">+</button>
-        </div>
-      </div>
-
-      <!-- Season Selection -->
-      <div class="season-selector">
-        <button class="season-btn active" data-season="spring">Spring</button>
-        <button class="season-btn" data-season="summer">Summer</button>
-        <button class="season-btn" data-season="fall">Fall</button>
-        <button class="season-btn" data-season="winter">Winter</button>
-      </div>
     </div>
 
     <!-- Controls container for Perfection Tracker view -->
@@ -288,6 +262,32 @@
         <div class="view-mode-selector">
           <button id="btn-view-calendar" class="view-tab-btn active">📅 Calendar</button>
           <button id="btn-view-tracker" class="view-tab-btn">⭐ Tracker</button>
+        </div>
+
+        <!-- Controls container for Calendar view -->
+        <div id="calendar-header-controls" class="calendar-header-controls">
+          <div class="calendar-controls-left">
+            <!-- Toggle Labels Button -->
+            <button id="btn-toggle-labels" class="season-btn label-toggle-btn">
+              <span id="label-toggle-icon">👁️</span> <span id="label-toggle-text">Labels</span>
+            </button>
+
+            <!-- Year Selection -->
+            <div class="year-selector">
+              <span class="year-label">Year</span>
+              <button id="year-down" class="season-btn year-btn">-</button>
+              <span id="year-display" class="year-display">1</span>
+              <button id="year-up" class="season-btn year-btn">+</button>
+            </div>
+          </div>
+
+          <!-- Season Selection -->
+          <div class="season-selector">
+            <button class="season-btn active" data-season="spring">Spring</button>
+            <button class="season-btn" data-season="summer">Summer</button>
+            <button class="season-btn" data-season="fall">Fall</button>
+            <button class="season-btn" data-season="winter">Winter</button>
+          </div>
         </div>
       </div>
 
