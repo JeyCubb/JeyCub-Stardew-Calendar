@@ -1260,10 +1260,11 @@ seasonBtns.forEach(btn => {
   }
 });
 
-// Year selection events
+// Year selection events (#33 Stepper odometer roll)
 yearUpBtn.addEventListener('click', () => {
   currentYear++;
-  yearDisplay.innerText = currentYear;
+  if (typeof hcSetOdometer === 'function') hcSetOdometer(yearDisplay, currentYear);
+  else yearDisplay.innerText = currentYear;
   localStorage.setItem('stardew_current_year', currentYear);
   saveSchedule(); // Persist newly initialized year structure
   renderCalendar();
@@ -1272,7 +1273,8 @@ yearUpBtn.addEventListener('click', () => {
 yearDownBtn.addEventListener('click', () => {
   if (currentYear > 1) {
     currentYear--;
-    yearDisplay.innerText = currentYear;
+    if (typeof hcSetOdometer === 'function') hcSetOdometer(yearDisplay, currentYear);
+    else yearDisplay.innerText = currentYear;
     localStorage.setItem('stardew_current_year', currentYear);
     saveSchedule();
     renderCalendar();
@@ -3379,6 +3381,57 @@ function hcSparkleBurst(anchorEl) {
         btn.addEventListener('pointerleave', () => {
           btn.style.transform = '';
         });
+      });
+
+      // #11 Spotlight (--mx / --my) & #05 3D Tilt
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const spot = e.target && e.target.closest ? e.target.closest('.view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn') : null;
+        if (spot) {
+          const r = spot.getBoundingClientRect();
+          spot.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          spot.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+          spot.classList.add('is-spotlight');
+        }
+        const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+        if (tiltBtn) {
+          const r = tiltBtn.getBoundingClientRect();
+          const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+          const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+          const rx = Math.max(-6, Math.min(6, -py * 12));
+          const ry = Math.max(-6, Math.min(6, px * 12));
+          tiltBtn.style.transform = `perspective(420px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-2px) scale(1.06)`;
+        }
+      });
+      document.addEventListener('pointerout', (e) => {
+        const spot = e.target && e.target.closest ? e.target.closest('.view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn') : null;
+        if (spot && (!e.relatedTarget || !spot.contains(e.relatedTarget))) {
+          spot.classList.remove('is-spotlight');
+        }
+        const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+        if (tiltBtn && (!e.relatedTarget || !tiltBtn.contains(e.relatedTarget))) {
+          tiltBtn.style.transform = '';
+        }
+      });
+    }
+
+    // #02 Ripple (delegated)
+    if (!hcReducedMotion()) {
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('.view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn, .jeycub-dock-pill-link, .hc-empty-state-btn') : null;
+        if (!target) return;
+        const r = target.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        target.classList.add('hc-btn-ripple-host');
+        const size = Math.max(r.width, r.height);
+        const wave = document.createElement('span');
+        wave.className = 'hc-btn-ripple-wave';
+        wave.style.width = `${size}px`;
+        wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - r.left - size / 2}px`;
+        wave.style.top = `${e.clientY - r.top - size / 2}px`;
+        target.appendChild(wave);
+        setTimeout(() => wave.remove(), 520);
       });
     }
   };

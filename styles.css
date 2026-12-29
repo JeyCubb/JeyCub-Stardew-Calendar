@@ -3448,3 +3448,130 @@ body.has-jeycub-ribbon.game-terraria .header-main-row .app-logo {
     border-radius: 16px;
   }
 }
+
+/* ==========================================================================
+   36-WAYS BUTTON MICRO-INTERACTIONS (Ripple, Shine, Arrow Nudge, Stepper, Delete Wiggle, Spotlight, 3D Tilt)
+   ========================================================================== */
+.hc-btn-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.hc-btn-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(0);
+  pointer-events: none;
+  animation: hcRippleExpand 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hcRippleExpand {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* #09 Shine diagonal sheen on active view tab & dock game-switch pill */
+.view-tab-btn.active,
+.jeycub-dock-pill-link {
+  position: relative;
+  overflow: hidden;
+}
+.view-tab-btn.active::after,
+.jeycub-dock-pill-link::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 42%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .view-tab-btn.active:hover::after,
+  .jeycub-dock-pill-link:hover::after {
+    animation: hcBtnShine 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  /* #14 Subtle pill slide nudge */
+  .jeycub-dock-pill-link:hover {
+    transform: translateX(3px) translateY(-1px);
+  }
+}
+@keyframes hcBtnShine {
+  0% { left: -65%; }
+  100% { left: 135%; }
+}
+
+/* #33 Stepper press bounce & crisp tabular digit */
+#year-display {
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#year-up:active,
+#year-down:active {
+  transform: scale(0.86) !important;
+}
+
+/* #28 Delete Wiggle */
+@keyframes hcTrashWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-16deg); }
+  52% { transform: rotate(14deg); }
+  78% { transform: rotate(-7deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .task-delete:hover {
+    display: inline-block;
+    animation: hcTrashWiggle 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* #11 Spotlight (--mx / --my) */
+.view-tab-btn,
+.season-btn,
+.tracker-tab-btn,
+.subfilter-btn {
+  position: relative;
+  overflow: hidden;
+}
+.view-tab-btn::before,
+.season-btn::before,
+.tracker-tab-btn::before,
+.subfilter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85px circle at var(--mx, 50%) var(--my, 50%), rgba(251, 191, 36, 0.2), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .view-tab-btn.is-spotlight::before,
+  .season-btn.is-spotlight::before,
+  .tracker-tab-btn.is-spotlight::before,
+  .subfilter-btn.is-spotlight::before {
+    opacity: 1;
+  }
+}
+
+/* #05 3D Tilt */
+.brand-nav-popup .brand-nav-btn {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-btn-ripple-wave,
+  .view-tab-btn.active::after,
+  .jeycub-dock-pill-link::after,
+  .task-delete:hover,
+  .brand-nav-popup .brand-nav-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

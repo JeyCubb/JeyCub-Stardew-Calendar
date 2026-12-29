@@ -532,6 +532,48 @@
         trigger.focus();
       }
     });
+
+    // #02 Ripple (delegated) & #05 3D Tilt on fine-pointer desktop
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('.subfilter-btn, .jeycub-dock-pill-link') : null;
+        if (!target) return;
+        const r = target.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        target.classList.add('hc-btn-ripple-host');
+        const size = Math.max(r.width, r.height);
+        const wave = document.createElement('span');
+        wave.className = 'hc-btn-ripple-wave';
+        wave.style.width = `${size}px`;
+        wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - r.left - size / 2}px`;
+        wave.style.top = `${e.clientY - r.top - size / 2}px`;
+        target.appendChild(wave);
+        setTimeout(() => wave.remove(), 520);
+      });
+    }
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !reducedMotion) {
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+        if (tiltBtn) {
+          const r = tiltBtn.getBoundingClientRect();
+          const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+          const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+          const rx = Math.max(-6, Math.min(6, -py * 12));
+          const ry = Math.max(-6, Math.min(6, px * 12));
+          tiltBtn.style.transform = `perspective(420px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-2px) scale(1.06)`;
+        }
+      });
+      document.addEventListener('pointerout', (e) => {
+        const tiltBtn = e.target && e.target.closest ? e.target.closest('.brand-nav-popup .brand-nav-btn') : null;
+        if (tiltBtn && (!e.relatedTarget || !tiltBtn.contains(e.relatedTarget))) {
+          tiltBtn.style.transform = '';
+        }
+      });
+    }
   })();
 
   function renderSheet() {
