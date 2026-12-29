@@ -3857,6 +3857,18 @@ body.has-jeycub-ribbon.game-terraria .header-main-row .app-logo {
 .hc-peak-end-done:hover { opacity: 0.92; }
 .hc-peak-end-done:active { transform: scale(0.97); }
 
+/* Disable iPadOS long-press text selection callout on buttons, dock controls, and modals */
+body, button, .brand-nav-btn, .jeycub-bottom-panel, .jeycub-dock-pill-link, .view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn, .modal-overlay, .modal {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hc-btn-ripple-wave,
   .view-tab-btn.active::after,
