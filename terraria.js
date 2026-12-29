@@ -5,6 +5,94 @@
   let currentFilter = localStorage.getItem('terraria_tracker_filter_combined') || 'all';
   let currentSearch = '';
   let lastInteractedId = null;
+  let justCheckedNodeId = null;
+  let peakOverlayEl = null;
+
+  function triggerTerrariaConfetti(anchorEl) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
+    const cx = (r && r.width) ? (r.left + r.width / 2) : (window.innerWidth / 2);
+    const cy = (r && r.height) ? (r.top + r.height / 2) : (window.innerHeight * 0.42);
+    const colors = ['#10b981', '#4ade80', '#fbbf24', '#c084fc', '#38bdf8', '#f97316'];
+    for (let i = 0; i < 18; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'hc-confetti-piece';
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+      const speed = 44 + Math.random() * 66;
+      piece.style.left = `${cx}px`;
+      piece.style.top = `${cy}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--cx', `${(Math.cos(angle) * speed).toFixed(1)}px`);
+      piece.style.setProperty('--cy', `${(Math.sin(angle) * speed + 28 + Math.random() * 24).toFixed(1)}px`);
+      piece.style.setProperty('--cr', `${((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260)).toFixed(0)}deg`);
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 840);
+    }
+  }
+
+  function showTerrariaPeakEnd({ hero = 'Milestone Complete!', sub = '', pill = '' } = {}) {
+    const esc = (s) => String(s || '').replace(/[&<>'"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+    if (!peakOverlayEl) {
+      peakOverlayEl = document.createElement('div');
+      peakOverlayEl.className = 'hc-peak-end-overlay';
+      peakOverlayEl.setAttribute('role', 'dialog');
+      peakOverlayEl.setAttribute('aria-modal', 'true');
+      document.body.appendChild(peakOverlayEl);
+    }
+    const close = () => {
+      if (!peakOverlayEl) return;
+      peakOverlayEl.classList.remove('is-open');
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    peakOverlayEl.innerHTML = `
+      <div class="hc-peak-end-card">
+        <div class="hc-peak-end-badge">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline class="hc-check-path" points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 class="hc-peak-end-hero">${esc(hero)}</h3>
+        ${sub ? `<p class="hc-peak-end-sub">${esc(sub)}</p>` : ''}
+        ${pill ? `<div class="hc-peak-end-pill">${esc(pill)}</div>` : ''}
+        <button type="button" class="hc-peak-end-done">Done</button>
+      </div>
+    `;
+    peakOverlayEl.onclick = (e) => { if (e.target === peakOverlayEl) close(); };
+    const doneBtn = peakOverlayEl.querySelector('.hc-peak-end-done');
+    if (doneBtn) doneBtn.onclick = close;
+    document.addEventListener('keydown', onKey);
+    requestAnimationFrame(() => {
+      peakOverlayEl.classList.add('is-open');
+      const badge = peakOverlayEl.querySelector('.hc-peak-end-badge');
+      if (badge) triggerTerrariaConfetti(badge);
+      if (doneBtn) doneBtn.focus();
+    });
+  }
+
+  function updateTerrariaProgressPill(list, allStates) {
+    const pill = document.getElementById('terraria-progress-pill');
+    if (!pill) return;
+    const total = list.length;
+    const done = list.filter(it => isItemDone(allStates, it._sheet, it.id)).length;
+    const rem = Math.max(0, total - done);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    pill.style.setProperty('--t-pct', `${pct}%`);
+    pill.classList.toggle('is-near-goal', total > 0 && pct >= 75 && pct < 100);
+    pill.classList.toggle('is-complete', total > 0 && pct === 100);
+    if (total === 0) {
+      pill.textContent = '0 / 0';
+    } else if (rem === 0) {
+      pill.textContent = `${done} / ${total} • Complete!`;
+    } else if (pct >= 75) {
+      pill.textContent = `${done} / ${total} • Only ${rem} left`;
+    } else {
+      pill.textContent = `${done} / ${total} • ${rem} left`;
+    }
+    pill.title = total > 0
+      ? (rem === 0 ? 'All Terraria progression steps completed!' : `${done} of ${total} steps done (${pct}%) • ${rem} remaining`)
+      : 'Terraria Progression Progress';
+  }
 
   const searchInput = document.getElementById('tracker-search-input');
 
@@ -324,6 +412,7 @@
 
     const list = getCombinedList();
     const allStates = getAllStates();
+    updateTerrariaProgressPill(list, allStates);
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'tree-connectors-svg');
@@ -373,7 +462,8 @@
           : `<span class="tracker-card-emoji">${item.emoji || '🌳'}</span>`;
 
         const node = document.createElement('div');
-        node.className = `tree-node ${statusClass} ${getNodeTypeClass(item)}`;
+        const isJustChecked = (justCheckedNodeId === item.id);
+        node.className = `tree-node ${statusClass} ${getNodeTypeClass(item)} ${isJustChecked ? 'hc-just-checked' : ''}`.trim();
         node.dataset.id = item.id;
         node.dataset.sheet = item._sheet;
         node.setAttribute('aria-label', item.name);
@@ -381,13 +471,38 @@
           ${iconHtml}
           ${isDone ? '<span class="tree-node-check">✓</span>' : ''}
         `;
+        if (isJustChecked) {
+          setTimeout(() => node.classList.remove('hc-just-checked'), 680);
+        }
 
         node.onclick = (e) => {
           e.stopPropagation();
           const newDone = !isDone;
+          const prevDoneCount = list.filter(it => isItemDone(allStates, it._sheet, it.id)).length;
           lastInteractedId = item.id;
+          justCheckedNodeId = newDone ? item.id : null;
           setItemState(item._sheet, item.id, newDone);
           renderTree();
+          justCheckedNodeId = null;
+
+          if (newDone) {
+            const nextStates = getAllStates();
+            const nextDoneCount = list.filter(it => isItemDone(nextStates, it._sheet, it.id)).length;
+            const isMoonLord = /moon\s*lord/i.test(item.name || '') || item.id === 'tb_moonlord';
+            if (nextDoneCount === list.length && prevDoneCount < list.length && list.length > 0) {
+              showTerrariaPeakEnd({
+                hero: 'Progression Complete!',
+                sub: 'Every Terraria milestone, boss, and tier unlocked.',
+                pill: `${nextDoneCount} / ${list.length} (100%)`
+              });
+            } else if (isMoonLord) {
+              showTerrariaPeakEnd({
+                hero: 'Moon Lord Defeated!',
+                sub: 'Endgame boss conquered — welcome to post-Moon Lord!',
+                pill: `${nextDoneCount} / ${list.length} steps complete`
+              });
+            }
+          }
         };
         node.onmouseenter = () => {
           highlightRelated(grid, item.id, true);

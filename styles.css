@@ -3565,12 +3565,314 @@ body.has-jeycub-ribbon.game-terraria .header-main-row .app-logo {
   transform-style: preserve-3d;
 }
 
+/* ==========================================================================
+   20 DESIGN LAWS (Peak-End Rule, Goal-Gradient, Zeigarnik) & #10 LIQUID HEART SLOSH
+   ========================================================================== */
+.tracker-progress-fill.is-near-goal {
+  background: linear-gradient(90deg, #f97316, #fbbf24, #fde047);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+}
+.tracker-progress-fill.is-complete {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.58);
+}
+.tracker-progress-sub.is-near-goal {
+  color: #fbbf24;
+  font-weight: 600;
+}
+.tracker-progress-sub.is-complete {
+  color: #34d399;
+  font-weight: 700;
+}
+
+/* Terraria Header Compact Goal-Gradient Progress Pill */
+.terraria-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.terraria-progress-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.72rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-primary, #f8fafc);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+.terraria-progress-pill::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80 var(--t-pct, 0%), rgba(148, 163, 184, 0.24) var(--t-pct, 0%));
+  transition: background 0.32s ease, box-shadow 0.32s ease;
+}
+.terraria-progress-pill.is-near-goal {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde047;
+}
+.terraria-progress-pill.is-near-goal::after {
+  background: linear-gradient(90deg, #f97316, #fbbf24 var(--t-pct, 80%), rgba(148, 163, 184, 0.24) var(--t-pct, 80%));
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+}
+.terraria-progress-pill.is-complete {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.24);
+}
+.terraria-progress-pill.is-complete::after {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* #10 Liquid Heart (Glass fills, sloshes then settles) for Stardew Villagers */
+.tracker-card-cb.villager-heart-cb {
+  width: 28px !important;
+  height: 28px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 50% !important;
+  padding: 0;
+  margin-top: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+.tracker-card.obtained .tracker-card-cb.villager-heart-cb {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.tracker-card-cb.villager-heart-cb svg {
+  display: block !important;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease;
+}
+.tracker-card.obtained .tracker-card-cb.villager-heart-cb svg {
+  filter: drop-shadow(0 3px 10px rgba(244, 63, 94, 0.52));
+}
+.villager-heart-cb .hc-heart-outline {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 1.65;
+  transition: stroke 0.25s ease, fill 0.25s ease;
+}
+.tracker-card.obtained .villager-heart-cb .hc-heart-outline {
+  fill: rgba(244, 63, 94, 0.14);
+  stroke: #fb7185;
+}
+.villager-heart-cb .hc-heart-liquid {
+  transform: translate3d(0, 26px, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+.tracker-card.obtained .villager-heart-cb .hc-heart-liquid {
+  transform: translate3d(0, 0px, 0);
+}
+.villager-heart-cb .hc-heart-gloss {
+  opacity: 0.28;
+  transition: opacity 0.26s ease;
+}
+.tracker-card.obtained .villager-heart-cb .hc-heart-gloss {
+  opacity: 0.65;
+}
+
+@keyframes hcLiquidHeartFill {
+  0%   { transform: translate3d(-10px, 24px, 0) rotate(-14deg); }
+  28%  { transform: translate3d(4px, -2.5px, 0) rotate(11deg); }
+  50%  { transform: translate3d(-6px, 2px, 0) rotate(-7.5deg); }
+  70%  { transform: translate3d(2px, -0.8px, 0) rotate(4deg); }
+  86%  { transform: translate3d(-1px, 0.4px, 0) rotate(-1.5deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes hcLiquidHeartContainer {
+  0%   { transform: scale(1, 1); }
+  22%  { transform: scale(1.22, 0.86) rotate(-5deg); }
+  46%  { transform: scale(0.92, 1.12) rotate(4deg); }
+  70%  { transform: scale(1.06, 0.96) rotate(-1.8deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
+.tracker-card.hc-just-checked .villager-heart-cb svg {
+  animation: hcLiquidHeartContainer 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tracker-card.hc-just-checked .villager-heart-cb .hc-heart-liquid {
+  animation: hcLiquidHeartFill 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Liquid Glass Slosh on standard tracker checkboxes & Terraria progression nodes */
+@keyframes hcLiquidSlosh {
+  0%   { transform: scale(1, 1) skewX(0deg); }
+  18%  { transform: scale(1.16, 0.86) skewX(-7deg); }
+  38%  { transform: scale(0.92, 1.1) skewX(5.5deg); }
+  58%  { transform: scale(1.05, 0.95) skewX(-2.8deg); }
+  78%  { transform: scale(0.985, 1.02) skewX(1.1deg); }
+  100% { transform: scale(1, 1) skewX(0deg); }
+}
+.tracker-card.hc-just-checked .tracker-card-cb:not(.villager-heart-cb),
+.tree-node.hc-just-checked,
+.hc-liquid-slosh {
+  animation: hcLiquidSlosh 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+}
+
+/* Confetti burst */
+.hc-confetti-piece {
+  position: fixed;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 10090;
+  animation: hcConfettiFly 0.82s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
+@keyframes hcConfettiFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--cx)), calc(-50% + var(--cy))) rotate(var(--cr)) scale(0.55); }
+}
+@keyframes hcCheckDraw {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+.hc-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: hcCheckDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+/* Peak-End Rule Milestone Overlay (Shared Stardew & Terraria) */
+.hc-peak-end-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(6, 5, 4, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.hc-peak-end-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hc-peak-end-card {
+  width: 100%;
+  max-width: 345px;
+  background: rgba(20, 17, 15, 0.96);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  border-radius: 24px;
+  padding: 1.85rem 1.5rem 1.45rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  transform: translateY(14px) scale(0.92);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hc-peak-end-overlay.is-open .hc-peak-end-card {
+  transform: translateY(0) scale(1);
+}
+.hc-peak-end-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+  margin-bottom: 0.25rem;
+  animation: hcPeakBadgePop 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hcPeakBadgePop {
+  0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+  55% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  78% { transform: scale(0.96) rotate(-1.5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.hc-peak-end-hero {
+  margin: 0;
+  font-size: 1.46rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+.hc-peak-end-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  max-width: 30ch;
+}
+.hc-peak-end-pill {
+  margin-top: 0.12rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #34d399;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hc-peak-end-done {
+  margin-top: 0.65rem;
+  width: 100%;
+  padding: 0.72rem 1.2rem;
+  border: none;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.18s ease;
+}
+.hc-peak-end-done:hover { opacity: 0.92; }
+.hc-peak-end-done:active { transform: scale(0.97); }
+
 @media (prefers-reduced-motion: reduce) {
   .hc-btn-ripple-wave,
   .view-tab-btn.active::after,
   .jeycub-dock-pill-link::after,
   .task-delete:hover,
-  .brand-nav-popup .brand-nav-btn {
+  .brand-nav-popup .brand-nav-btn,
+  .tracker-card.hc-just-checked .villager-heart-cb svg,
+  .tracker-card.hc-just-checked .villager-heart-cb .hc-heart-liquid,
+  .tracker-card.hc-just-checked .tracker-card-cb:not(.villager-heart-cb),
+  .tree-node.hc-just-checked,
+  .hc-liquid-slosh,
+  .hc-confetti-piece,
+  .hc-check-path,
+  .hc-peak-end-badge,
+  .hc-peak-end-overlay,
+  .hc-peak-end-card {
     animation: none !important;
     transition: none !important;
   }

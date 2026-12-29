@@ -2342,11 +2342,15 @@ if (btnResetTracker) {
 window.toggleTrackerItem = function(sheetKey, itemId, event) {
   if (event) event.stopPropagation();
   const state = getTrackerState(sheetKey);
+  const dataList = (typeof PERFECTION_TRACKER_DATA !== 'undefined') ? (PERFECTION_TRACKER_DATA[sheetKey] || []) : [];
+  const completedBefore = dataList.filter(item => !!state[item.id]).length;
   const newState = !state[itemId];
+  window._hcJustCheckedTrackerId = newState ? itemId : null;
   setTrackerItemState(sheetKey, itemId, newState);
   
   renderTrackerGridOnly();
-  updateTrackerProgressBar();
+  window._hcJustCheckedTrackerId = null;
+  updateTrackerProgressBar(newState && completedBefore < dataList.length);
 };
 
 // Render subfilters bar based on active sheet
@@ -2429,18 +2433,115 @@ function renderTrackerSubfilters() {
   });
 }
 
-// Update header summary text & progress bar
-function updateTrackerProgressBar() {
+// Update header summary text & progress bar (Goal-Gradient + Zeigarnik + Peak-End)
+function updateTrackerProgressBar(justCheckedIncomplete = false) {
   const dataList = (typeof PERFECTION_TRACKER_DATA !== 'undefined') ? (PERFECTION_TRACKER_DATA[activeTrackerSheet] || []) : [];
   const state = getTrackerState(activeTrackerSheet);
   const total = dataList.length;
   const completed = dataList.filter(item => !!state[item.id]).length;
+  const remaining = Math.max(0, total - completed);
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   const countEl = document.getElementById('tracker-progress-count');
   const barEl = document.getElementById('tracker-progress-bar');
+  const subEl = document.getElementById('tracker-progress-sub') || document.querySelector('.tracker-progress-sub');
   if (countEl) hcSetOdometer(countEl, `${completed} / ${total} (${percent}%)`);
-  if (barEl) barEl.style.width = `${percent}%`;
+  if (barEl) {
+    barEl.style.width = `${percent}%`;
+    barEl.classList.toggle('is-near-goal', total > 0 && percent >= 80 && percent < 100);
+    barEl.classList.toggle('is-complete', total > 0 && percent === 100);
+  }
+  if (subEl) {
+    const isNear = total > 0 && percent >= 80 && percent < 100;
+    const isDone = total > 0 && percent === 100;
+    subEl.classList.toggle('is-near-goal', isNear);
+    subEl.classList.toggle('is-complete', isDone);
+    if (total === 0) {
+      subEl.textContent = 'Items Completed';
+    } else if (isDone) {
+      subEl.textContent = '100% Complete!';
+    } else if (isNear) {
+      subEl.textContent = `Almost there — only ${remaining} left!`;
+    } else if (completed === 0) {
+      subEl.textContent = `${total} items to complete`;
+    } else {
+      subEl.textContent = `${remaining} left to complete`;
+    }
+  }
+
+  // Peak-End Rule: celebrate when toggling an item pushes the active sheet to 100%
+  if (justCheckedIncomplete && total > 0 && completed === total) {
+    const titleEl = document.getElementById('tracker-sheet-title');
+    const sheetTitle = titleEl ? titleEl.textContent.trim() : 'Perfection Sheet';
+    hcShowGamesPeakEnd({
+      hero: 'Sheet Complete!',
+      sub: `Finished every item in ${sheetTitle}.`,
+      pill: `${total} / ${total} (100%)`
+    });
+  }
+}
+
+function hcGamesConfettiBurst(anchorEl) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
+  const cx = (r && r.width) ? (r.left + r.width / 2) : (window.innerWidth / 2);
+  const cy = (r && r.height) ? (r.top + r.height / 2) : (window.innerHeight * 0.42);
+  const colors = ['#10b981', '#34d399', '#f97316', '#fbbf24', '#fb7185', '#38bdf8'];
+  for (let i = 0; i < 18; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'hc-confetti-piece';
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+    const speed = 44 + Math.random() * 68;
+    piece.style.left = `${cx}px`;
+    piece.style.top = `${cy}px`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty('--cx', `${(Math.cos(angle) * speed).toFixed(1)}px`);
+    piece.style.setProperty('--cy', `${(Math.sin(angle) * speed + 28 + Math.random() * 24).toFixed(1)}px`);
+    piece.style.setProperty('--cr', `${((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260)).toFixed(0)}deg`);
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 840);
+  }
+}
+
+var _hcGamesPeakOverlay = null;
+function hcShowGamesPeakEnd({ hero = 'Complete!', sub = '', pill = '' } = {}) {
+  const esc = (s) => String(s || '').replace(/[&<>'"]/g, (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+  if (!_hcGamesPeakOverlay) {
+    _hcGamesPeakOverlay = document.createElement('div');
+    _hcGamesPeakOverlay.className = 'hc-peak-end-overlay';
+    _hcGamesPeakOverlay.setAttribute('role', 'dialog');
+    _hcGamesPeakOverlay.setAttribute('aria-modal', 'true');
+    document.body.appendChild(_hcGamesPeakOverlay);
+  }
+  const close = () => {
+    if (!_hcGamesPeakOverlay) return;
+    _hcGamesPeakOverlay.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  _hcGamesPeakOverlay.innerHTML = `
+    <div class="hc-peak-end-card">
+      <div class="hc-peak-end-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline class="hc-check-path" points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 class="hc-peak-end-hero">${esc(hero)}</h3>
+      ${sub ? `<p class="hc-peak-end-sub">${esc(sub)}</p>` : ''}
+      ${pill ? `<div class="hc-peak-end-pill">${esc(pill)}</div>` : ''}
+      <button type="button" class="hc-peak-end-done">Done</button>
+    </div>
+  `;
+  _hcGamesPeakOverlay.onclick = (e) => { if (e.target === _hcGamesPeakOverlay) close(); };
+  const doneBtn = _hcGamesPeakOverlay.querySelector('.hc-peak-end-done');
+  if (doneBtn) doneBtn.onclick = close;
+  document.addEventListener('keydown', onKey);
+  requestAnimationFrame(() => {
+    _hcGamesPeakOverlay.classList.add('is-open');
+    const badge = _hcGamesPeakOverlay.querySelector('.hc-peak-end-badge');
+    if (badge) hcGamesConfettiBurst(badge);
+    if (doneBtn) doneBtn.focus();
+  });
 }
 
 // Render the entire tracker sheet view
@@ -2638,10 +2739,14 @@ function renderTrackerGridOnly() {
 
   filtered.forEach(item => {
     const isObtained = !!state[item.id];
+    const isJustChecked = (window._hcJustCheckedTrackerId === item.id);
     const card = document.createElement('div');
-    card.className = `tracker-card ${isObtained ? 'obtained' : ''}`;
+    card.className = `tracker-card ${isObtained ? 'obtained' : ''} ${isJustChecked ? 'hc-just-checked' : ''}`.trim();
     card.id = `tracker-card-${item.id}`;
     card.onclick = (e) => toggleTrackerItem(activeTrackerSheet, item.id, e);
+    if (isJustChecked) {
+      setTimeout(() => card.classList.remove('hc-just-checked'), 850);
+    }
 
     // Build badge & badge color
     let badgeText = item.season || item.type || item.category || item.zone || '';
@@ -2848,6 +2953,7 @@ function renderTrackerGridOnly() {
     }
 
     if (activeTrackerSheet === 'villagers') {
+      const safeHeartId = String(item.id || 'v').replace(/[^a-zA-Z0-9_-]/g, '');
       card.innerHTML = `
         <div class="tracker-card-header villager-card-header" onclick="openVillagerMapModal('${item.id}', event)" title="Click person to view map & locations">
           <div class="tracker-card-icon villager-portrait-wrap" title="Click to view map & schedule">
@@ -2857,9 +2963,21 @@ function renderTrackerGridOnly() {
             <div class="tracker-card-badge" style="color: ${badgeColor};">${badgeText}</div>
             <div class="tracker-card-name">${item.name}</div>
           </div>
-          <div class="tracker-card-cb" onclick="toggleTrackerItem('villagers', '${item.id}', event)" title="Toggle 10 hearts friendship">
-            <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
-              <path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <div class="tracker-card-cb villager-heart-cb" onclick="toggleTrackerItem('villagers', '${item.id}', event)" title="Toggle maximum friendship hearts">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <defs>
+                <clipPath id="hc-heart-clip-${safeHeartId}">
+                  <path d="M14 24.4C13.6 24.4 13.2 24.25 12.9 23.95C7.1 18.65 3.3 15.1 3.3 10.65C3.3 7.15 6 4.5 9.4 4.5C11.4 4.5 13.2 5.45 14 6.9C14.8 5.45 16.6 4.5 18.6 4.5C22 4.5 24.7 7.15 24.7 10.65C24.7 15.1 20.9 18.65 15.1 23.95C14.8 24.25 14.4 24.4 14 24.4Z"/>
+                </clipPath>
+              </defs>
+              <path class="hc-heart-outline" d="M14 24.4C13.6 24.4 13.2 24.25 12.9 23.95C7.1 18.65 3.3 15.1 3.3 10.65C3.3 7.15 6 4.5 9.4 4.5C11.4 4.5 13.2 5.45 14 6.9C14.8 5.45 16.6 4.5 18.6 4.5C22 4.5 24.7 7.15 24.7 10.65C24.7 15.1 20.9 18.65 15.1 23.95C14.8 24.25 14.4 24.4 14 24.4Z"/>
+              <g clip-path="url(#hc-heart-clip-${safeHeartId})">
+                <g class="hc-heart-liquid">
+                  <path fill="#f43f5e" d="M-8 6.5 Q-1 3.5 6 6.5 T20 6.5 T34 6.5 L34 30 L-8 30 Z"/>
+                  <path fill="#fb7185" fill-opacity="0.55" d="M-6 8.2 Q1 5.8 8 8.2 T22 8.2 T36 8.2 L36 30 L-6 30 Z"/>
+                </g>
+              </g>
+              <ellipse class="hc-heart-gloss" cx="9.6" cy="9.4" rx="2.5" ry="1.35" transform="rotate(-28 9.6 9.4)" fill="#ffffff"/>
             </svg>
           </div>
         </div>
