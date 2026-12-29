@@ -648,6 +648,17 @@
       }
     });
 
+    // Suppress Android/iOS/iPadOS long-press contextmenu & selection on buttons/dock
+    const isEditable = (el) => !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'));
+    document.addEventListener('contextmenu', (e) => {
+      if (!isEditable(e.target) && e.target && e.target.closest && e.target.closest('button, .brand-nav-btn, .jeycub-bottom-panel, .jeycub-dock-pill-link, .subfilter-btn')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('selectstart', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
+
     // #02 Ripple (delegated) & #05 3D Tilt on fine-pointer desktop
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reducedMotion) {

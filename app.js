@@ -3658,6 +3658,17 @@ function hcSparkleBurst(anchorEl) {
         trigger.focus();
       }
     });
+
+    // Suppress Android/iOS/iPadOS long-press contextmenu & selection on buttons/dock/modals
+    const isEditable = (el) => !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"], [contenteditable=""]'));
+    document.addEventListener('contextmenu', (e) => {
+      if (!isEditable(e.target) && e.target && e.target.closest && e.target.closest('button, .brand-nav-btn, .jeycub-bottom-panel, .jeycub-dock-pill-link, .view-tab-btn, .season-btn, .tracker-tab-btn, .subfilter-btn, .modal-overlay, .modal')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('selectstart', (e) => {
+      if (!isEditable(e.target)) e.preventDefault();
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBrandNav);
   else initBrandNav();
